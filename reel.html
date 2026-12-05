@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Demo Reel — Andrea Bellini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="reel-page">
+  <header id="header" class="scrolled">
+    <a href="index.html" class="nav-logo">Andrea Bellini</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="reel.html" class="nav-link active">Reel</a>
+      <a href="index.html#projects" class="nav-link">Projects</a>
+      <a href="index.html#about" class="nav-link">About</a>
+      <a href="index.html#contact" class="nav-link">Contact</a>
+    </nav>
+    <a class="btn" href="index.html" style="min-height:40px;padding:0 16px">← Back</a>
+  </header>
+
+  <main class="reel-main">
+    <div>
+      <div class="reel-frame" id="reel-frame">
+        <img src="assets/img/elf/01.jpg" alt="Andrea Bellini — Demo Reel">
+      </div>
+      <div class="reel-caption">
+        <span>Andrea Bellini — Demo Reel · 1:54</span>
+        <a href="https://vimeo.com/911814359" target="_blank" rel="noopener">Watch on Vimeo ↗</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><span>© 2026 Andrea Bellini</span><a href="index.html#contact">Get in touch →</a></footer>
+
+  <script src="config.js"></script>
+  <script>
+  {
+    const C = window.SiteConfig, frame = document.getElementById('reel-frame');
+    if (window.self === window.top) {
+      const f = document.createElement('iframe');
+      f.src = `https://player.vimeo.com/video/${C.vimeoId}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`;
+      f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Andrea Bellini — Demo Reel';
+      frame.appendChild(f);
+    } else {
+      /* Inside an embedded preview third-party players are blocked: link out instead */
+      const a = document.createElement('a');
+      a.className = 'reel-play'; a.href = C.vimeoUrl; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = '<span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>';
+      a.setAttribute('aria-label', 'Play the reel on Vimeo');
+      frame.appendChild(a);
+    }
+  }
+  </script>
+</body>
+</html>

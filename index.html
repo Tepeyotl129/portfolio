@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Andrea Bellini — 3D Generalist</title>
+  <meta name="description" content="Portfolio of Andrea Bellini — 3D Generalist, VFX and real-time asset artist based in Turin, Italy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ══ NAV ══ -->
+  <header id="header">
+    <a href="#hero" class="nav-logo" id="nav-logo">Andrea Bellini</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#hero" class="nav-link">Home</a>
+      <a href="reel.html" class="nav-link">Reel</a>
+      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="#hero" class="mobile-link" data-close>Home</a>
+    <a href="reel.html" class="mobile-link" data-close>Reel</a>
+    <a href="#projects" class="mobile-link" data-close>Projects</a>
+    <a href="#about" class="mobile-link" data-close>About</a>
+    <a href="#contact" class="mobile-link" data-close>Contact</a>
+  </div>
+
+  <!-- ══ PROJECT MODAL ══ -->
+  <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel">
+      <button class="modal-close" id="modal-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="modal-gallery" id="modal-gallery"></div>
+      <div class="modal-body">
+        <div class="modal-meta" id="modal-meta"></div>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <dl class="modal-info"><dt>Tools</dt><dd id="modal-tools"></dd></dl>
+        <div class="modal-nav">
+          <a class="btn btn-primary" id="modal-as" href="#" target="_blank" rel="noopener">View on ArtStation ↗</a>
+          <button class="btn" id="modal-prev" type="button">← Prev</button>
+          <button class="btn" id="modal-next" type="button">Next →</button>
+        </div>
+        <div class="modal-desc" id="modal-desc"></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ══ HERO ══ -->
+    <section class="hero" id="hero">
+      <div class="hero-media" id="hero-media">
+        <img src="assets/img/elf/01.jpg" alt="" id="hero-poster">
+      </div>
+      <div class="hero-inner">
+        <div>
+          <h1 class="hero-name">Andrea<br>Bellini</h1>
+          <p class="hero-role" id="hero-role">3D Generalist · VFX &amp; Real-Time Assets</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="reel.html">▶&thinsp; Watch reel</a>
+          <a class="btn" href="#contact">Contact</a>
+        </div>
+      </div>
+      <button class="scroll-hint" id="scroll-hint" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+        Explore
+      </button>
+    </section>
+
+    <!-- ══ PROJECTS ══ -->
+    <section class="section-pad" id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="posters-grid" id="grid"></div>
+      </div>
+    </section>
+
+    <!-- ══ ABOUT ══ -->
+    <section class="about-section section-pad" id="about">
+      <div class="container about-grid">
+        <div>
+          <h2 class="section-title">About</h2>
+          <div class="photo-wrapper" id="photo"></div>
+        </div>
+        <div>
+          <div class="about-statement" id="bio"></div>
+          <div class="btn-row">
+            <a class="btn btn-primary" id="cv-link" href="#" target="_blank" rel="noopener">Download CV</a>
+            <a class="btn" id="li-link" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="btn" id="as-link" href="#" target="_blank" rel="noopener">ArtStation ↗</a>
+          </div>
+          <h3 class="sub-title">Selected credits</h3>
+          <ul class="credits" id="credits"></ul>
+          <h3 class="sub-title">Experience</h3>
+          <ul class="credits" id="experience"></ul>
+          <h3 class="sub-title">Software</h3>
+          <ul class="chips" id="software"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CONTACT ══ -->
+    <section class="section-pad" id="contact">
+      <div class="container">
+        <h2 class="section-title">Get in touch.</h2>
+        <div class="contact-grid">
+          <ul class="contact-list">
+            <li class="contact-item"><span class="contact-item-label">Email</span><a class="contact-item-value" id="c-email" href="#"></a></li>
+            <li class="contact-item"><span class="contact-item-label">Phone</span>
+              <span class="contact-item-value"><button class="phone-reveal-btn" id="phone-btn" type="button">Click to reveal</button><span id="c-phone" hidden></span></span></li>
+            <li class="contact-item"><span class="contact-item-label">LinkedIn</span><a class="contact-item-value" id="c-li" href="#" target="_blank" rel="noopener">andreabellini-vfx</a></li>
+            <li class="contact-item"><span class="contact-item-label">ArtStation</span><a class="contact-item-value" id="c-as" href="#" target="_blank" rel="noopener">artstation.com/maudit</a></li>
+            <li class="contact-item"><span class="contact-item-label">Vimeo</span><a class="contact-item-value" id="c-vimeo" href="#" target="_blank" rel="noopener">Demo reel</a></li>
+            <li class="contact-item"><span class="contact-item-label">Based in</span><span class="contact-item-value" id="c-loc"></span></li>
+          </ul>
+          <form class="contact-form" id="contact-form">
+            <div><label class="form-label" for="f-name">Name</label><input class="form-input" id="f-name" type="text" autocomplete="name" placeholder="Your name" required></div>
+            <div><label class="form-label" for="f-email">Email</label><input class="form-input" id="f-email" type="email" autocomplete="email" placeholder="your@email.com" required></div>
+            <div><label class="form-label" for="f-subject">Subject</label><input class="form-input" id="f-subject" type="text" placeholder="Project, opportunity, question"></div>
+            <div><label class="form-label" for="f-message">Message</label><textarea class="form-textarea" id="f-message" placeholder="Tell me about your project…" required></textarea></div>
+            <button type="submit" class="btn btn-primary">Send message →</button>
+            <p class="form-note" id="form-note"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span id="footer-copy">© 2026 Andrea Bellini</span>
+    <nav aria-label="Social"><a id="f-as" href="#" target="_blank" rel="noopener">ArtStation</a><a id="f-li" href="#" target="_blank" rel="noopener">LinkedIn</a><a id="f-vimeo" href="#" target="_blank" rel="noopener">Vimeo</a></nav>
+  </footer>
+
+  <script src="config.js"></script>
+  <script>
+  {
+    const C = window.SiteConfig, P = window.PortfolioProjects;
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const framed = window.self !== window.top; // preview inside an embed: no third-party iframes there
+
+    /* Identity & links */
+    $('hero-role').textContent = C.tagline;
+    $('bio').innerHTML = C.bio.map(p => `<p>${p}</p>`).join('');
+    $('photo').innerHTML = C.photoUrl ? `<img src="${esc(C.photoUrl)}" alt="${esc(C.name)}" loading="lazy">` : `<span class="photo-initials">AB</span>`;
+    $('cv-link').href = C.cvUrl;
+    for (const id of ['li-link', 'c-li', 'f-li']) $(id).href = C.linkedin;
+    for (const id of ['as-link', 'c-as', 'f-as']) $(id).href = C.artstation;
+    for (const id of ['c-vimeo', 'f-vimeo']) $(id).href = C.vimeoUrl;
+    $('c-email').textContent = C.email; $('c-email').href = 'mailto:' + C.email;
+    $('c-phone').textContent = C.phone;
+    $('c-loc').textContent = C.location;
+    $('footer-copy').textContent = `© ${new Date().getFullYear()} ${C.name}`;
+    $('phone-btn').addEventListener('click', () => { $('phone-btn').hidden = true; $('c-phone').hidden = false; });
+    $('credits').innerHTML = C.credits.map(r => `<li>${r.map(x => `<span>${esc(x)}</span>`).join('')}</li>`).join('');
+    $('experience').innerHTML = C.experience.map(r => `<li>${r.map(x => `<span>${esc(x)}</span>`).join('')}</li>`).join('');
+    $('software').innerHTML = C.software.map(s => `<li>${esc(s)}</li>`).join('');
+
+    /* Hero: Vimeo background loop on the live site, poster image as fallback */
+    if (!framed && C.vimeoId) {
+      const f = document.createElement('iframe');
+      f.src = `https://player.vimeo.com/video/${C.vimeoId}?background=1&autoplay=1&loop=1&muted=1&dnt=1`;
+      f.allow = 'autoplay; fullscreen'; f.title = 'Demo reel loop'; f.tabIndex = -1;
+      f.addEventListener('load', () => setTimeout(() => f.classList.add('ready'), 600));
+      $('hero-media').appendChild(f);
+    }
+
+    /* Projects grid */
+    $('grid').innerHTML = P.map((p, i) => `
+      <button class="poster-card" type="button" data-i="${i}">
+        <div class="poster-img-wrap">
+          <img class="poster-img" src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy" style="object-position:${esc(p.coverPos)}">
+          <div class="poster-hover"><span>View project</span></div>
+        </div>
+        <div class="poster-caption"><h3 class="poster-title">${esc(p.title)}</h3><p class="poster-sub">${esc(p.type)} · ${esc(p.year)}</p></div>
+      </button>`).join('') + `
+      <a class="poster-card poster-more" href="${esc(C.artstation)}" target="_blank" rel="noopener">
+        <div class="poster-img-wrap"><span>More work<b>artstation.com/maudit ↗</b></span></div>
+      </a>`;
+
+    /* Project modal (routes on #project-id so a project can be linked) */
+    const modal = $('project-modal');
+    let cur = -1, lastFocus = null;
+    function openModal(i, push = true) {
+      cur = (i + P.length) % P.length; const p = P[cur];
+      $('modal-meta').textContent = `${p.type} — ${p.year}`;
+      $('modal-title').textContent = p.title;
+      $('modal-tools').textContent = p.tools;
+      $('modal-desc').innerHTML = p.description.map(t => `<p>${esc(t)}</p>`).join('');
+      $('modal-as').href = p.artstation;
+      $('modal-gallery').innerHTML = p.images.map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.caption || p.title)}" loading="lazy">${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('');
+      $('modal-gallery').scrollTop = 0; modal.querySelector('.modal-panel').scrollTop = 0;
+      if (!modal.classList.contains('open')) { lastFocus = document.activeElement; modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+      $('modal-close').focus();
+      if (push) history.replaceState(null, '', '#' + p.id);
+    }
+    function closeModal() {
+      if (!modal.classList.contains('open')) return;
+      modal.classList.remove('open'); document.body.style.overflow = '';
+      history.replaceState(null, '', '#projects'); lastFocus?.focus();
+    }
+    $('grid').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) openModal(+b.dataset.i); });
+    $('modal-close').addEventListener('click', closeModal);
+    $('modal-backdrop').addEventListener('click', closeModal);
+    $('modal-prev').addEventListener('click', () => openModal(cur - 1));
+    $('modal-next').addEventListener('click', () => openModal(cur + 1));
+    document.addEventListener('keydown', e => {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowRight') openModal(cur + 1);
+      if (e.key === 'ArrowLeft') openModal(cur - 1);
+    });
+    const fromHash = () => { const i = P.findIndex(p => '#' + p.id === location.hash); if (i >= 0) openModal(i, false); };
+    window.addEventListener('hashchange', fromHash); fromHash();
+
+    /* Contact form: no backend yet, so it opens the visitor's mail app */
+    $('contact-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const v = id => $(id).value.trim();
+      const body = `${v('f-message')}\n\n— ${v('f-name')} (${v('f-email')})`;
+      const url = `mailto:${C.email}?subject=${encodeURIComponent(v('f-subject') || 'Portfolio contact')}&body=${encodeURIComponent(body)}`;
+      try { window.location.href = url; } catch (err) {}
+      $('form-note').textContent = `Your mail app should open. If it doesn't, write to ${C.email}.`;
+    });
+
+    /* Header, mobile menu, scroll hint */
+    const header = $('header');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 60);
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    const toggle = $('menu-toggle'), mnav = $('mobile-nav');
+    toggle.addEventListener('click', () => {
+      const open = mnav.classList.toggle('open');
+      toggle.classList.toggle('active', open); toggle.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+    document.querySelectorAll('[data-close]').forEach(a => a.addEventListener('click', () => {
+      mnav.classList.remove('open'); toggle.classList.remove('active'); toggle.setAttribute('aria-expanded', false); document.body.style.overflow = '';
+    }));
+    $('scroll-hint').addEventListener('click', () => $('projects').scrollIntoView({ behavior: 'smooth' }));
+  }
+  </script>
+</body>
+</html>
