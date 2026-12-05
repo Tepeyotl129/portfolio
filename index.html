@@ -17,7 +17,7 @@
     <a href="#hero" class="nav-logo" id="nav-logo">Andrea Bellini</a>
     <nav class="nav-links" aria-label="Main">
       <a href="#hero" class="nav-link">Home</a>
-      <a href="reel.html" class="nav-link">Reel</a>
+      <a href="#reel" class="nav-link">Reel</a>
       <a href="#projects" class="nav-link">Projects</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#contact" class="nav-link">Contact</a>
@@ -27,7 +27,7 @@
 
   <div class="mobile-nav" id="mobile-nav">
     <a href="#hero" class="mobile-link" data-close>Home</a>
-    <a href="reel.html" class="mobile-link" data-close>Reel</a>
+    <a href="#reel" class="mobile-link" data-close>Reel</a>
     <a href="#projects" class="mobile-link" data-close>Projects</a>
     <a href="#about" class="mobile-link" data-close>About</a>
     <a href="#contact" class="mobile-link" data-close>Contact</a>
@@ -67,7 +67,7 @@
           <p class="hero-role" id="hero-role">3D Generalist · VFX &amp; Real-Time Assets</p>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="reel.html">▶&thinsp; Watch reel</a>
+          <a class="btn btn-primary" href="#reel">▶&thinsp; Watch reel</a>
           <a class="btn" href="#contact">Contact</a>
         </div>
       </div>
@@ -75,6 +75,23 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
         Explore
       </button>
+    </section>
+
+    <!-- ══ REEL ══ -->
+    <section class="section-pad reel-section" id="reel">
+      <div class="container">
+        <div class="reel-head">
+          <h2 class="section-title">Demo reel</h2>
+          <a class="reel-out" id="reel-vimeo-link" href="#" target="_blank" rel="noopener">Watch on Vimeo ↗</a>
+        </div>
+        <div class="reel-frame reel-home" id="reel-home">
+          <img src="assets/img/jewelry-box/01.jpg" alt="" loading="lazy">
+          <button class="reel-play" id="reel-play" type="button" aria-label="Play demo reel">
+            <span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+          </button>
+        </div>
+        <p class="reel-meta">Andrea Bellini — Demo Reel · 1:54</p>
+      </div>
     </section>
 
     <!-- ══ PROJECTS ══ -->
@@ -165,6 +182,16 @@
     $('credits').innerHTML = C.credits.map(r => `<li>${r.map(x => `<span>${esc(x)}</span>`).join('')}</li>`).join('');
     $('experience').innerHTML = C.experience.map(r => `<li>${r.map(x => `<span>${esc(x)}</span>`).join('')}</li>`).join('');
     $('software').innerHTML = C.software.map(s => `<li>${esc(s)}</li>`).join('');
+
+    /* Reel section: the Vimeo player loads on click (lighter page); embedded previews link out instead */
+    $('reel-vimeo-link').href = C.vimeoUrl;
+    $('reel-play').addEventListener('click', () => {
+      if (framed) { window.open(C.vimeoUrl, '_blank', 'noopener'); return; }
+      const f = document.createElement('iframe');
+      f.src = `https://player.vimeo.com/video/${C.vimeoId}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`;
+      f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Andrea Bellini — Demo Reel';
+      $('reel-home').replaceChildren(f);
+    });
 
     /* Hero: Vimeo background loop on the live site, poster image as fallback */
     if (!framed && C.vimeoId) {
