@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Andrea Bellini — Hero Asset Artist · Hard Surface &amp; Organic for Cinematics</title>
-  <meta name="description" content="Andrea Bellini, Hero Asset Artist: high-end hard surface and organic assets for cinematics, real-time (Unreal Engine) and offline (Houdini Solaris / Karma, Arnold). Available for remote work.">
-  <meta name="keywords" content="Hero Asset Artist, Hard Surface, Organic, Cinematics, Asset Artist, Lookdev, Unreal Engine, Houdini, Karma">
+  <title>Andrea Bellini — Asset Artist · Hard Surface &amp; Organic for Film, Series and Real-time</title>
+  <meta name="description" content="Andrea Bellini, Asset Artist: hard surface and organic assets for film, series, real-time (Unreal Engine) and offline (Houdini Solaris / Karma, Arnold). Available for remote work.">
+  <meta name="keywords" content="Asset Artist, 3D Artist, Hard Surface, Organic, Cinematics, Asset Artist, Lookdev, Unreal Engine, Houdini, Karma">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Andrea Bellini — Hero Asset Artist">
-  <meta property="og:description" content="High-end hard surface & organic assets for cinematics, real-time and offline.">
+  <meta property="og:title" content="Andrea Bellini — Asset Artist">
+  <meta property="og:description" content="Hard surface &amp; organic assets for film, series and real-time.">
   <meta property="og:image" content="https://portfolio.andrea-bellinivfx.workers.dev/assets/img/elf/01.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,8 +85,8 @@
       <div class="hero-media"><img src="assets/img/elf/01.webp" alt="Elf — real-time character by Andrea Bellini" fetchpriority="high"></div>
       <div class="hero-inner">
         <div>
-          <h1 class="hero-name"><span>Andrea Bellini</span> <em id="hero-role">Hero Asset Artist</em></h1>
-          <p class="hero-tag" id="hero-tag">High-end hard surface &amp; organic assets for cinematics, real-time and offline.</p>
+          <h1 class="hero-name"><span>Andrea Bellini</span> <em id="hero-role">Asset Artist</em></h1>
+          <p class="hero-tag" id="hero-tag">Hard surface &amp; organic assets for film, series and real-time.</p>
           <p class="avail" id="hero-avail">Available for remote work</p>
         </div>
         <div class="hero-actions">
@@ -135,10 +135,10 @@
         <div class="work-grid" id="grid"></div>
         <div class="more" id="more-wrap">
           <div class="section-head">
-            <h3 class="sub-title">More work</h3>
+            <button class="more-toggle" id="more-toggle" type="button" aria-expanded="false" aria-controls="more">More work <span class="more-count" id="more-count"></span> <span class="more-arrow">▾</span></button>
             <a class="head-link" id="as-archive" href="#" target="_blank" rel="noopener">Full archive on ArtStation ↗</a>
           </div>
-          <div class="more-grid" id="more"></div>
+          <div class="more-grid" id="more" hidden></div>
         </div>
       </div>
     </section>
@@ -190,7 +190,7 @@
   </main>
 
   <footer class="site-footer">
-    <span id="footer-copy">© 2026 Andrea Bellini — Hero Asset Artist</span>
+    <span id="footer-copy">© 2026 Andrea Bellini — Asset Artist</span>
     <a href="#hero">Back to top ↑</a>
   </footer>
 
@@ -220,13 +220,13 @@
     if (C.photoUrl && C.photoCaption) { $('photo-cap').textContent = C.photoCaption; $('photo-cap').hidden = false; }
     $('software').innerHTML = C.software.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
     $('film-grid').innerHTML = (C.productions || []).map(f => `
-      <li class="film${f.still ? ' has-still' : ''}${f.project ? ' is-link' : ''}"${f.project ? ` data-id="${esc(f.project)}" tabindex="0" role="button" aria-label="${esc(f.title)} — view breakdown"` : ''}>
+      <li class="film${f.still ? ' has-still' : ''}${f.project ? ' is-link' : ''}"${f.project ? ` data-id="${esc(f.project)}" tabindex="0" role="button" aria-label="${esc(f.title)} — see my shots"` : ''}>
         ${f.still ? `<img src="${esc(f.still)}" alt="${esc(f.title)}" loading="lazy">` : ''}
         <span class="film-meta">${esc(f.network)} · ${esc(f.year)}</span>
         <span class="film-title">${esc(f.title)}</span>
         <span class="film-role">${esc(f.role)}</span>
         <span class="film-studio">${esc(f.studio)}</span>
-        ${f.project ? `<span class="film-more">View breakdown →</span>` : ''}
+        ${f.project ? `<span class="film-more">See my shots →</span>` : ''}
       </li>`).join('');
     $('film-imdb').href = C.imdb || '#'; $('film-imdb').hidden = !C.imdb;
     $('cv-link').href = C.cvUrl;
@@ -246,7 +246,7 @@
     const n = rest.length, big = n % 3 === 1 ? 1 : n % 3 === 2 ? 2 : 0;
     const wideCard = p => `
       <button class="card card-full" type="button" data-id="${esc(p.id)}">
-        <span class="card-img"><img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="eager" style="object-position:${esc(p.coverPos)}"><span class="card-cta">View breakdown</span></span>
+        <span class="card-img"><img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="eager" style="object-position:${esc(p.coverPos)}"><span class="card-cta">See my shots</span></span>
         <span class="card-cap"><span class="card-title">${esc(p.title)}</span><span class="card-sub">${esc(meta(p))}${p.studio ? ' · ' + esc(p.studio) : ''}</span></span>
       </button>`;
     $('grid').innerHTML = wide.map(wideCard).join('') + rest.map((p, i) => `
@@ -260,6 +260,12 @@
         <span class="mini-title">${esc(p.title)}</span><span class="mini-sub">${esc(meta(p))}</span>
       </button>`).join('');
     $('more-wrap').hidden = !more.length;
+    $('more-count').textContent = `(${more.length})`;
+    $('more-toggle').addEventListener('click', e => {
+      const open = e.currentTarget.getAttribute('aria-expanded') !== 'true';
+      e.currentTarget.setAttribute('aria-expanded', open);
+      $('more').hidden = !open;
+    });
     $('beyond-grid').innerHTML = beyond.map((p, i) => `
       <button class="card${beyond.length % 2 && i === beyond.length - 1 ? ' card-wide' : ''}" type="button" data-id="${esc(p.id)}">
         <span class="card-img"><img src="${esc(small(p.cover))}" alt="${esc(p.title)}" loading="lazy" style="object-position:${esc(p.coverPos)}"><span class="card-cta">View project</span></span>

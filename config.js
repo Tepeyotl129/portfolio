@@ -1,8 +1,8 @@
 /* Site settings: edit text and links here, without touching the HTML. */
 window.SiteConfig = {
   name: 'Andrea Bellini',
-  role: 'Hero Asset Artist',
-  tagline: 'High-end hard surface & organic assets for cinematics, real-time and offline.',
+  role: 'Asset Artist',
+  tagline: 'Hard surface & organic assets for film, series and real-time.',
   availability: 'Available for remote work',
   location: 'Turin, Italy',
   email: 'andrea.bellinivfx@gmail.com',
