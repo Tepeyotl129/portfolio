@@ -841,5 +841,71 @@ window.PortfolioProjects = [
     "link2": "https://www.nexi.it/it/pos/smartpos-mini",
     "link2Label": "SmartPOS Mini on Nexi",
     "linkLabel": "SmartPOS Cordless on Nexi"
+  },
+  {
+    "id": "sneaker",
+    "title": "Sneaker — Product Visualisation",
+    "order": 105,
+    "section": "beyond",
+    "featured": false,
+    "hidden": false,
+    "category": "Fashion · Product",
+    "year": "",
+    "role": "Texturing, lookdev, rendering and animation",
+    "software": "",
+    "concept": "",
+    "studio": "",
+    "summary": [
+      "Full-CG product visualisation of a sneaker for fashion e-commerce and social content: material-accurate texturing of mesh, suede, leather and rubber, studio lookdev, a complete set of catalogue angles and a short product animation."
+    ],
+    "cover": "assets/img/sneaker/08.webp",
+    "coverPos": "center",
+    "heroVideo": "assets/video/sneaker/animation.mp4",
+    "heroPoster": "assets/img/sneaker/anim-poster.webp",
+    "turntables": [],
+    "images": [
+      {
+        "src": "assets/img/sneaker/01.webp",
+        "caption": "Three-quarter view",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/sneaker/02.webp",
+        "caption": "Lateral",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/sneaker/03.webp",
+        "caption": "Medial",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/sneaker/04.webp",
+        "caption": "Back",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/sneaker/05.webp",
+        "caption": "Top",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/sneaker/06.webp",
+        "caption": "Outsole",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/sneaker/07.webp",
+        "caption": "Detail",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/sneaker/08.webp",
+        "caption": "",
+        "kind": "render"
+      }
+    ],
+    "link": "",
+    "linkLabel": ""
   }
 ];

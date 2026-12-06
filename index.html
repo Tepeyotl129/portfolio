@@ -232,8 +232,8 @@
         <span class="mini-title">${esc(p.title)}</span><span class="mini-sub">${esc(meta(p))}</span>
       </button>`).join('');
     $('more-wrap').hidden = !more.length;
-    $('beyond-grid').innerHTML = beyond.map(p => `
-      <button class="card" type="button" data-id="${esc(p.id)}">
+    $('beyond-grid').innerHTML = beyond.map((p, i) => `
+      <button class="card${beyond.length % 2 && i === beyond.length - 1 ? ' card-wide' : ''}" type="button" data-id="${esc(p.id)}">
         <span class="card-img"><img src="${esc(small(p.cover))}" alt="${esc(p.title)}" loading="lazy" style="object-position:${esc(p.coverPos)}"><span class="card-cta">View project</span></span>
         <span class="card-cap"><span class="card-title">${esc(p.title)}</span><span class="card-sub">${esc(p.studio ? p.studio + ' · ' : '')}${esc(meta(p))}</span></span>
       </button>`).join('');
