@@ -9,7 +9,7 @@ window.SiteConfig = {
   phone: '+39 370 306 7784',
   linkedin: 'https://www.linkedin.com/in/andreabellini-vfx/',
   artstation: 'https://www.artstation.com/maudit',
-  imdb: '', /* paste your IMDb profile URL here to show the link */
+  imdb: 'https://www.imdb.com/name/nm13406880/',
   vimeoId: '911814359',
   vimeoUrl: 'https://vimeo.com/911814359',
   cvUrl: 'assets/Andrea_Bellini_CV.pdf',
