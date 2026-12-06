@@ -9,7 +9,7 @@ window.SiteConfig = {
   artstation: 'https://www.artstation.com/maudit',
   vimeoId: '911814359',
   vimeoUrl: 'https://vimeo.com/911814359',
-  reelPoster: 'assets/img/elf/01.jpg',
+  reelPoster: 'assets/img/reel-poster.jpg',
   cvUrl: 'assets/Andrea_Bellini_CV.pdf',
   photoUrl: '', /* e.g. assets/img/andrea.jpg: leave empty to show initials */
   bio: [
