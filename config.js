@@ -45,6 +45,7 @@ window.SiteConfig = {
    studio     client / studio for production work ('' for personal)
    concept    concept artist or source, if any
    turntables Vimeo ids: [{ vimeo: '123456789', label: 'Neutral light' }]
+              or Google Drive files shared by link: [{ drive: 'FILE_ID', label: '...' }]
    section    'beyond' = Beyond film & games section (work for other industries)
    link       external case-study page, linkLabel = its button text
    heroVideo  short silent loop shown at the top of the project page (heroPoster = its first frame)
@@ -787,7 +788,7 @@ window.PortfolioProjects = [
   },
   {
     "id": "nexi-smartpos",
-    "title": "Nexi — SmartPOS Cordless",
+    "title": "Nexi — SmartPOS terminals",
     "order": 104,
     "section": "beyond",
     "featured": false,
@@ -799,11 +800,21 @@ window.PortfolioProjects = [
     "concept": "",
     "studio": "Nexi",
     "summary": [
-      "Product modeling and rendering of the SmartPOS Cordless payment terminal, used across Nexi's product page and communication."
+      "Product modeling and rendering of Nexi SmartPOS payment terminals (SmartPOS Cordless N950K and N750), with 360° turntables, used across Nexi's product pages and communication."
     ],
     "cover": "assets/img/nexi-smartpos/01.webp",
     "coverPos": "62% center",
-    "turntables": [],
+    "turnLabel": "360° turntables",
+    "turntables": [
+      {
+        "drive": "1JbRPeF4grCQJtgxpErHF5n3BV2AtSoCi",
+        "label": "360° — SmartPOS N950K"
+      },
+      {
+        "drive": "17pGZKZOVokor_13pvk2fB8_WpDp5Pq8D",
+        "label": "360° — N750"
+      }
+    ],
     "images": [
       {
         "src": "assets/img/nexi-smartpos/01.webp",

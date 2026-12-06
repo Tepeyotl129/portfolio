@@ -188,6 +188,7 @@
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const framed = window.self !== window.top; // embedded preview: third-party players are blocked there
     const small = src => src.replace(/\.webp$/, '-sm.webp');
+    const driveSrc = id => `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
     const vimeoSrc = id => `https://player.vimeo.com/video/${encodeURIComponent(id)}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`;
 
     /* Projects: visible ones in order; featured = main grid, rest = More work */
@@ -255,9 +256,9 @@
       $('p-summary').innerHTML = p.summary.map(t => `<p>${esc(t)}</p>`).join('');
       $('p-facts').innerHTML = fact('Role', p.role) + fact('Software', p.software) + fact('Year', p.year) + fact(p.section ? 'Client' : 'Studio / client', p.studio) + fact('Concept', p.concept);
       const tt = p.turntables || [];
-      $('p-turntables').hidden = !tt.length; $('p-turn-label').textContent = p.section ? 'Video' : 'Turntable';
+      $('p-turntables').hidden = !tt.length; $('p-turn-label').textContent = p.turnLabel || (p.section ? 'Video' : 'Turntable');
       $('p-turn-grid').innerHTML = tt.map(t => `
-        <figure class="turn"><div class="reel-frame"><button class="reel-play" type="button" data-vimeo="${esc(t.vimeo)}" aria-label="Play video"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+        <figure class="turn"><div class="reel-frame">${t.drive ? `<img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(t.drive)}&sz=w1280" alt="" loading="lazy" onerror="this.remove()">` : ''}<button class="reel-play" type="button" ${t.drive ? `data-drive="${esc(t.drive)}"` : `data-vimeo="${esc(t.vimeo)}"`} aria-label="Play video"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>
         <figcaption>${esc(t.label || 'Turntable')}</figcaption></figure>`).join('');
       $('p-renders').innerHTML = renders.slice(p.heroVideo ? 0 : 1).map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.caption || p.title)}" loading="lazy">${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('');
       $('p-breakdown-wrap').hidden = !breakdown.length;
@@ -276,10 +277,11 @@
     }
     document.addEventListener('click', e => {
       const card = e.target.closest('[data-id]'); if (card) return openProject(card.dataset.id);
-      const tt = e.target.closest('[data-vimeo]');
+      const tt = e.target.closest('[data-vimeo],[data-drive]');
       if (tt) {
-        if (framed) return window.open('https://vimeo.com/' + tt.dataset.vimeo, '_blank', 'noopener');
-        const f = document.createElement('iframe'); f.src = vimeoSrc(tt.dataset.vimeo); f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Turntable';
+        const d = tt.dataset.drive;
+        if (framed) return window.open(d ? `https://drive.google.com/file/d/${d}/view` : 'https://vimeo.com/' + tt.dataset.vimeo, '_blank', 'noopener');
+        const f = document.createElement('iframe'); f.src = d ? driveSrc(d) : vimeoSrc(tt.dataset.vimeo); f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Turntable';
         tt.parentElement.replaceChildren(f);
       }
     });
