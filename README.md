@@ -16,7 +16,7 @@ Positioning and content rules come from the site brief: Hero Asset Artist, stron
 - Production work (VFX / games): add entries with `studio` and a precise `role`, only NDA-safe images.
 - Turntables: add Vimeo ids in `turntables` per project.
 - Software is left empty where it was not stated in the original ArtStation text (Hakkerskaldyr, Gebaur Störer, Ichigo, Mordred, Faun, Minotaur, Anatomy Study).
-- IMDb URL in `SiteConfig.imdb`; photo in `assets/img/about/`.
+- Photo in `assets/img/about/`.
 - Mountain cover is a viewport crop: replace with a final render.
 
 ## Where to put new files
