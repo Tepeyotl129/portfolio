@@ -47,6 +47,7 @@ window.SiteConfig = {
    turntables Vimeo ids: [{ vimeo: '123456789', label: 'Neutral light' }]
    section    'beyond' = Beyond film & games section (work for other industries)
    link       external case-study page, linkLabel = its button text
+   heroVideo  short silent loop shown at the top of the project page (heroPoster = its first frame)
    images     kind 'render' = shown large, 'breakdown' = wireframe/UV/maps grid
    Production work under NDA: add it here with studio + role, and only
    images you are allowed to show.
@@ -205,6 +206,8 @@ window.PortfolioProjects = [
     ],
     "cover": "assets/img/jewelry-box/02.webp",
     "coverPos": "72% center",
+    "heroVideo": "assets/video/jewelry-box/beauty.mp4",
+    "heroPoster": "assets/img/jewelry-box/beauty-poster.webp",
     "turntables": [],
     "images": [
       {

@@ -247,7 +247,9 @@
       const renders = p.images.filter(im => im.kind !== 'breakdown');
       const breakdown = p.images.filter(im => im.kind === 'breakdown');
       const hero = renders[0] || p.images[0];
-      $('p-hero').innerHTML = hero ? `<img src="${esc(hero.src)}" alt="${esc(hero.caption || p.title)}">` : '';
+      $('p-hero').innerHTML = p.heroVideo
+        ? `<video src="${esc(p.heroVideo)}" poster="${esc(p.heroPoster || '')}" autoplay muted loop playsinline aria-label="${esc(p.title)} animation"></video>`
+        : hero ? `<img src="${esc(hero.src)}" alt="${esc(hero.caption || p.title)}">` : '';
       $('p-cat').textContent = [p.category, p.year].filter(Boolean).join(' — ');
       $('p-title').textContent = p.title;
       $('p-summary').innerHTML = p.summary.map(t => `<p>${esc(t)}</p>`).join('');
@@ -257,7 +259,7 @@
       $('p-turn-grid').innerHTML = tt.map(t => `
         <figure class="turn"><div class="reel-frame"><button class="reel-play" type="button" data-vimeo="${esc(t.vimeo)}" aria-label="Play video"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>
         <figcaption>${esc(t.label || 'Turntable')}</figcaption></figure>`).join('');
-      $('p-renders').innerHTML = renders.slice(1).map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.caption || p.title)}" loading="lazy">${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('');
+      $('p-renders').innerHTML = renders.slice(p.heroVideo ? 0 : 1).map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.caption || p.title)}" loading="lazy">${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('');
       $('p-breakdown-wrap').hidden = !breakdown.length;
       $('p-breakdown').innerHTML = breakdown.map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.caption || p.title + ' breakdown')}" loading="lazy">${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('');
       const ext = p.link || p.artstation;
