@@ -16,14 +16,10 @@ window.SiteConfig = {
   photoUrl: 'assets/img/about/andrea.webp',
   photoCaption: 'Actually, my real dream job.',
   bio: [
-    'Asset artist specialised in high-end hard surface and organic modeling, with lookdev for real-time (Unreal Engine) and offline rendering (Houdini Solaris / Karma, Arnold).',
-    '8+ years across VFX, games and product: hero vehicles for <em>Gran Turismo</em>, assets for Netflix and Apple TV+ productions, and vehicles for a AAA Unreal Engine game.'
+    'I\'m an asset artist based in Turin, Italy. I build hard surface and organic assets for film, series and real-time, taking them from the first block-out to a finished, lit asset.',
+    'In 8+ years I\'ve made hero vehicles for <em>Gran Turismo</em> and assets for Netflix and Apple TV+ productions at UPP and Alps Studios, vehicles for a AAA Unreal Engine game, and retail, AR, archviz and product work for brands such as Oakley and Nexi.'
   ],
-  software: [
-    ['Modeling & sculpting', 'ZBrush · Maya · Blender'],
-    ['Texturing', 'Substance Painter · TexturingXYZ'],
-    ['Lookdev & rendering', 'Houdini Solaris / Karma · Arnold · Unreal Engine']
-  ],
+  software: ['ZBrush', 'Maya', 'Blender', 'Substance Painter', 'TexturingXYZ', 'Houdini Solaris / Karma', 'Arnold', 'Unreal Engine'],
   /* Film & series: shown right under the hero. still = optional frame (assets/img/film/...), reelAt = optional reel timecode in seconds, project = id of its breakdown page */
   productions: [
     { title: 'Gran Turismo', network: 'Sony Pictures', year: 2023, studio: 'UPP', role: 'Hero vehicle assets — modeling, texturing, lookdev', still: 'assets/img/film/gran-turismo.webp', reelAt: 16, project: 'gran-turismo' },

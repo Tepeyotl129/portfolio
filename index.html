@@ -163,7 +163,8 @@
         </div>
         <div>
           <div class="about-statement" id="bio"></div>
-          <dl class="skills" id="software"></dl>
+          <p class="tools-label">Software</p>
+          <ul class="tools" id="software"></ul>
           <div class="btn-row">
             <a class="btn btn-primary" id="cv-link" href="#" target="_blank" rel="noopener">Download CV</a>
             <a class="btn" id="li-link" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -218,7 +219,7 @@
     $('bio').innerHTML = C.bio.map(p => `<p>${p}</p>`).join('');
     $('photo').innerHTML = C.photoUrl ? `<img src="${esc(C.photoUrl)}" alt="${esc(C.name)} harvesting olives" loading="lazy">` : `<span class="photo-initials">AB</span>`;
     if (C.photoUrl && C.photoCaption) { $('photo-cap').textContent = C.photoCaption; $('photo-cap').hidden = false; }
-    $('software').innerHTML = C.software.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    $('software').innerHTML = C.software.map(s => `<li>${esc(s)}</li>`).join('');
     $('film-grid').innerHTML = (C.productions || []).map(f => `
       <li class="film${f.still ? ' has-still' : ''}${f.project ? ' is-link' : ''}"${f.project ? ` data-id="${esc(f.project)}" tabindex="0" role="button" aria-label="${esc(f.title)} — see my shots"` : ''}>
         ${f.still ? `<img src="${esc(f.still)}" alt="${esc(f.title)}" loading="lazy">` : ''}

@@ -194,6 +194,9 @@ a { color: inherit; }
 .photo-initials { font-size: clamp(64px, 9vw, 120px); font-weight: 200; color: var(--muted); letter-spacing: .04em; }
 .about-statement p { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; margin: 0 0 16px; max-width: 60ch; }
 .about-statement em { font-style: normal; color: var(--accent); }
+.tools-label { font-size: 14px; color: var(--muted); margin: 28px 0 12px; }
+.tools { list-style: none; margin: 0 0 44px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tools li { font-size: 14px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); }
 .skills { margin: 28px 0 44px; display: grid; border-top: 1px solid var(--line); }
 .skills div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .skills dt { font-size: 14px; color: var(--muted); }
