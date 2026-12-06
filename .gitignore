@@ -1,2 +1,8 @@
 .DS_Store
 Thumbs.db
+.wrangler
+node_modules
+
+# Big video files never go to GitHub (limit 100 MB)
+_inbox/*.mp4
+_inbox/*.mov

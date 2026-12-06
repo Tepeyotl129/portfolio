@@ -3,22 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Andrea Bellini — 3D Generalist</title>
-  <meta name="description" content="Portfolio of Andrea Bellini — 3D Generalist, VFX and real-time asset artist based in Turin, Italy.">
+  <title>Andrea Bellini — Hero Asset Artist · Hard Surface &amp; Organic for Cinematics</title>
+  <meta name="description" content="Andrea Bellini, Hero Asset Artist: high-end hard surface and organic assets for cinematics, real-time (Unreal Engine) and offline (Houdini Solaris / Karma, Arnold). Available for remote work.">
+  <meta name="keywords" content="Hero Asset Artist, Hard Surface, Organic, Cinematics, Asset Artist, Lookdev, Unreal Engine, Houdini, Karma">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Andrea Bellini — Hero Asset Artist">
+  <meta property="og:description" content="High-end hard surface & organic assets for cinematics, real-time and offline.">
+  <meta property="og:image" content="https://portfolio.andrea-bellinivfx.workers.dev/assets/img/elf/01.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/elf/01.webp">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- ══ NAV ══ -->
   <header id="header">
-    <a href="#hero" class="nav-logo" id="nav-logo">Andrea Bellini</a>
+    <a href="#hero" class="nav-logo">Andrea Bellini</a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#hero" class="nav-link">Home</a>
       <a href="#reel" class="nav-link">Reel</a>
-      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#work" class="nav-link">Work</a>
+      <a href="#beyond" class="nav-link">Beyond</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#contact" class="nav-link">Contact</a>
     </nav>
@@ -28,77 +35,107 @@
   <div class="mobile-nav" id="mobile-nav">
     <a href="#hero" class="mobile-link" data-close>Home</a>
     <a href="#reel" class="mobile-link" data-close>Reel</a>
-    <a href="#projects" class="mobile-link" data-close>Projects</a>
+    <a href="#work" class="mobile-link" data-close>Work</a>
+    <a href="#beyond" class="mobile-link" data-close>Beyond film &amp; games</a>
     <a href="#about" class="mobile-link" data-close>About</a>
     <a href="#contact" class="mobile-link" data-close>Contact</a>
   </div>
 
-  <!-- ══ PROJECT MODAL ══ -->
-  <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-backdrop" id="modal-backdrop"></div>
-    <div class="modal-panel">
-      <button class="modal-close" id="modal-close" aria-label="Close">
+  <!-- ══ PROJECT PAGE (opens over the home, linkable as #project-id) ══ -->
+  <div class="project" id="project" role="dialog" aria-modal="true" aria-labelledby="p-title" hidden>
+    <div class="project-bar">
+      <button class="project-back" id="p-back" type="button">← All work</button>
+      <button class="project-close" id="p-close" type="button" aria-label="Close">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
-      <div class="modal-gallery" id="modal-gallery"></div>
-      <div class="modal-body">
-        <div class="modal-meta" id="modal-meta"></div>
-        <h2 class="modal-title" id="modal-title"></h2>
-        <dl class="modal-info"><dt>Tools</dt><dd id="modal-tools"></dd></dl>
-        <div class="modal-nav">
-          <a class="btn btn-primary" id="modal-as" href="#" target="_blank" rel="noopener">View on ArtStation ↗</a>
-          <button class="btn" id="modal-prev" type="button">← Prev</button>
-          <button class="btn" id="modal-next" type="button">Next →</button>
+    </div>
+    <div class="project-scroll" id="p-scroll">
+      <figure class="p-hero" id="p-hero"></figure>
+      <div class="container p-head">
+        <div>
+          <p class="p-cat" id="p-cat"></p>
+          <h2 class="p-title" id="p-title"></h2>
+          <div class="p-summary" id="p-summary"></div>
         </div>
-        <div class="modal-desc" id="modal-desc"></div>
+        <dl class="p-facts" id="p-facts"></dl>
       </div>
+      <section class="container p-block" id="p-turntables" hidden>
+        <h3 class="p-label" id="p-turn-label">Turntable</h3>
+        <div class="p-turn-grid" id="p-turn-grid"></div>
+      </section>
+      <section class="p-renders" id="p-renders"></section>
+      <section class="container p-block" id="p-breakdown-wrap" hidden>
+        <h3 class="p-label">Breakdown</h3>
+        <div class="p-breakdown" id="p-breakdown"></div>
+      </section>
+      <nav class="container p-nav" aria-label="Projects">
+        <button class="btn" id="p-prev" type="button">← Previous</button>
+        <a class="btn" id="p-as" href="#" target="_blank" rel="noopener">ArtStation ↗</a>
+        <a class="btn" id="p-as2" href="#" target="_blank" rel="noopener" hidden></a>
+        <button class="btn" id="p-next" type="button">Next →</button>
+      </nav>
     </div>
   </div>
 
   <main>
     <!-- ══ HERO ══ -->
     <section class="hero" id="hero">
-      <div class="hero-media" id="hero-media">
-        <img src="assets/img/elf/01.jpg" alt="" id="hero-poster">
-      </div>
+      <div class="hero-media"><img src="assets/img/elf/01.webp" alt="Elf — real-time character by Andrea Bellini" fetchpriority="high"></div>
       <div class="hero-inner">
         <div>
-          <h1 class="hero-name">Andrea<br>Bellini</h1>
-          <p class="hero-role" id="hero-role">3D Generalist · VFX &amp; Real-Time Assets</p>
+          <h1 class="hero-name"><span>Andrea Bellini</span> <em id="hero-role">Hero Asset Artist</em></h1>
+          <p class="hero-tag" id="hero-tag">High-end hard surface &amp; organic assets for cinematics, real-time and offline.</p>
+          <p class="avail" id="hero-avail">Available for remote work</p>
         </div>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#reel">▶&thinsp; Watch reel</a>
-          <a class="btn" href="#contact">Contact</a>
+          <a class="btn" href="#work">View work</a>
         </div>
       </div>
-      <button class="scroll-hint" id="scroll-hint" type="button">
+      <button class="scroll-hint" id="scroll-hint" type="button" aria-label="Scroll to reel">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
-        Explore
       </button>
     </section>
 
     <!-- ══ REEL ══ -->
     <section class="section-pad reel-section" id="reel">
       <div class="container">
-        <div class="reel-head">
+        <div class="section-head">
           <h2 class="section-title">Demo reel</h2>
-          <a class="reel-out" id="reel-vimeo-link" href="#" target="_blank" rel="noopener">Watch on Vimeo ↗</a>
+          <a class="head-link" id="reel-vimeo-link" href="#" target="_blank" rel="noopener">Watch on Vimeo ↗</a>
         </div>
-        <div class="reel-frame reel-home" id="reel-home">
-          <img src="assets/img/reel-poster.jpg" alt="Andrea Bellini — Demo Reel" loading="lazy">
+        <div class="reel-frame" id="reel-home">
+          <img src="assets/img/reel-poster.webp" alt="Andrea Bellini — Demo Reel" loading="lazy">
           <button class="reel-play" id="reel-play" type="button" aria-label="Play demo reel">
             <span><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
           </button>
         </div>
-        <p class="reel-meta">Andrea Bellini — Demo Reel · 1:54</p>
       </div>
     </section>
 
-    <!-- ══ PROJECTS ══ -->
-    <section class="section-pad" id="projects">
+    <!-- ══ WORK ══ -->
+    <section class="section-pad" id="work">
       <div class="container">
-        <h2 class="section-title">Projects</h2>
-        <div class="posters-grid" id="grid"></div>
+        <h2 class="section-title">Selected work</h2>
+        <div class="work-grid" id="grid"></div>
+        <div class="more" id="more-wrap">
+          <div class="section-head">
+            <h3 class="sub-title">More work</h3>
+            <a class="head-link" id="as-archive" href="#" target="_blank" rel="noopener">Full archive on ArtStation ↗</a>
+          </div>
+          <div class="more-grid" id="more"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ BEYOND FILM & GAMES ══ -->
+    <section class="section-pad beyond-section" id="beyond" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Beyond film &amp; games</h2>
+        </div>
+        <p class="section-lede">Retail installations, AR, architecture and product, for brands and studios outside VFX and games.</p>
+        <div class="beyond-grid" id="beyond-grid"></div>
       </div>
     </section>
 
@@ -107,157 +144,168 @@
       <div class="container about-grid">
         <div>
           <h2 class="section-title">About</h2>
-          <div class="photo-wrapper" id="photo"></div>
+          <figure class="photo-figure"><div class="photo-wrapper" id="photo"></div><figcaption class="photo-caption" id="photo-cap" hidden></figcaption></figure>
         </div>
         <div>
           <div class="about-statement" id="bio"></div>
+          <dl class="skills" id="software"></dl>
+          <h3 class="sub-title">Selected production credits</h3>
+          <ul class="credits" id="credits"></ul>
           <div class="btn-row">
             <a class="btn btn-primary" id="cv-link" href="#" target="_blank" rel="noopener">Download CV</a>
             <a class="btn" id="li-link" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a class="btn" id="as-link" href="#" target="_blank" rel="noopener">ArtStation ↗</a>
+            <a class="btn" id="imdb-link" href="#" target="_blank" rel="noopener" hidden>IMDb ↗</a>
           </div>
-          <h3 class="sub-title">Selected credits</h3>
-          <ul class="credits" id="credits"></ul>
-          <h3 class="sub-title">Experience</h3>
-          <ul class="credits" id="experience"></ul>
-          <h3 class="sub-title">Software</h3>
-          <ul class="chips" id="software"></ul>
         </div>
       </div>
     </section>
 
     <!-- ══ CONTACT ══ -->
-    <section class="section-pad" id="contact">
+    <section class="section-pad contact-section" id="contact">
       <div class="container">
-        <h2 class="section-title">Get in touch.</h2>
-        <div class="contact-grid">
-          <ul class="contact-list">
-            <li class="contact-item"><span class="contact-item-label">Email</span><a class="contact-item-value" id="c-email" href="#"></a></li>
-            <li class="contact-item"><span class="contact-item-label">Phone</span>
-              <span class="contact-item-value"><button class="phone-reveal-btn" id="phone-btn" type="button">Click to reveal</button><span id="c-phone" hidden></span></span></li>
-            <li class="contact-item"><span class="contact-item-label">LinkedIn</span><a class="contact-item-value" id="c-li" href="#" target="_blank" rel="noopener">andreabellini-vfx</a></li>
-            <li class="contact-item"><span class="contact-item-label">ArtStation</span><a class="contact-item-value" id="c-as" href="#" target="_blank" rel="noopener">artstation.com/maudit</a></li>
-            <li class="contact-item"><span class="contact-item-label">Vimeo</span><a class="contact-item-value" id="c-vimeo" href="#" target="_blank" rel="noopener">Demo reel</a></li>
-            <li class="contact-item"><span class="contact-item-label">Based in</span><span class="contact-item-value" id="c-loc"></span></li>
-          </ul>
-          <form class="contact-form" id="contact-form">
-            <div><label class="form-label" for="f-name">Name</label><input class="form-input" id="f-name" type="text" autocomplete="name" placeholder="Your name" required></div>
-            <div><label class="form-label" for="f-email">Email</label><input class="form-input" id="f-email" type="email" autocomplete="email" placeholder="your@email.com" required></div>
-            <div><label class="form-label" for="f-subject">Subject</label><input class="form-input" id="f-subject" type="text" placeholder="Project, opportunity, question"></div>
-            <div><label class="form-label" for="f-message">Message</label><textarea class="form-textarea" id="f-message" placeholder="Tell me about your project…" required></textarea></div>
-            <button type="submit" class="btn btn-primary">Send message →</button>
-            <p class="form-note" id="form-note"></p>
-          </form>
-        </div>
+        <p class="avail" id="contact-avail">Available for remote / freelance</p>
+        <h2 class="section-title">Let's work together.</h2>
+        <a class="contact-email" id="c-email" href="#"></a>
+        <ul class="contact-list">
+          <li><span>Based in</span><span id="c-loc"></span></li>
+          <li><span>Phone</span><span><button class="phone-reveal-btn" id="phone-btn" type="button">Click to reveal</button><span id="c-phone" hidden></span></span></li>
+          <li><span>Links</span><span class="c-links" id="c-links"></span></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span id="footer-copy">© 2026 Andrea Bellini</span>
-    <nav aria-label="Social"><a id="f-as" href="#" target="_blank" rel="noopener">ArtStation</a><a id="f-li" href="#" target="_blank" rel="noopener">LinkedIn</a><a id="f-vimeo" href="#" target="_blank" rel="noopener">Vimeo</a></nav>
+    <span id="footer-copy">© 2026 Andrea Bellini — Hero Asset Artist</span>
+    <a href="#hero">Back to top ↑</a>
   </footer>
 
   <script src="config.js"></script>
   <script>
   {
-    const C = window.SiteConfig, P = window.PortfolioProjects;
+    const C = window.SiteConfig;
     const $ = id => document.getElementById(id);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const framed = window.self !== window.top; // preview inside an embed: no third-party iframes there
+    const framed = window.self !== window.top; // embedded preview: third-party players are blocked there
+    const small = src => src.replace(/\.webp$/, '-sm.webp');
+    const driveSrc = id => `https://drive.google.com/file/d/${encodeURIComponent(id)}/preview`;
+    const vimeoSrc = id => `https://player.vimeo.com/video/${encodeURIComponent(id)}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`;
 
-    /* Identity & links */
-    $('hero-role').textContent = C.tagline;
+    /* Projects: visible ones in order; featured = main grid, rest = More work */
+    const P = window.PortfolioProjects.filter(p => !p.hidden).sort((a, b) => a.order - b.order);
+    const main = P.filter(p => !p.section), beyond = P.filter(p => p.section === 'beyond');
+    const featured = main.filter(p => p.featured), more = main.filter(p => !p.featured);
+    const meta = p => [p.category, p.year].filter(Boolean).join(' · ');
+
+    /* Identity, about, contact */
+    $('hero-role').textContent = C.role;
+    $('hero-tag').textContent = C.tagline;
+    $('hero-avail').textContent = C.availability;
     $('bio').innerHTML = C.bio.map(p => `<p>${p}</p>`).join('');
-    $('photo').innerHTML = C.photoUrl ? `<img src="${esc(C.photoUrl)}" alt="${esc(C.name)}" loading="lazy">` : `<span class="photo-initials">AB</span>`;
-    $('cv-link').href = C.cvUrl;
-    for (const id of ['li-link', 'c-li', 'f-li']) $(id).href = C.linkedin;
-    for (const id of ['as-link', 'c-as', 'f-as']) $(id).href = C.artstation;
-    for (const id of ['c-vimeo', 'f-vimeo']) $(id).href = C.vimeoUrl;
-    $('c-email').textContent = C.email; $('c-email').href = 'mailto:' + C.email;
-    $('c-phone').textContent = C.phone;
-    $('c-loc').textContent = C.location;
-    $('footer-copy').textContent = `© ${new Date().getFullYear()} ${C.name}`;
-    $('phone-btn').addEventListener('click', () => { $('phone-btn').hidden = true; $('c-phone').hidden = false; });
+    $('photo').innerHTML = C.photoUrl ? `<img src="${esc(C.photoUrl)}" alt="${esc(C.name)} harvesting olives" loading="lazy">` : `<span class="photo-initials">AB</span>`;
+    if (C.photoUrl && C.photoCaption) { $('photo-cap').textContent = C.photoCaption; $('photo-cap').hidden = false; }
+    $('software').innerHTML = C.software.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
     $('credits').innerHTML = C.credits.map(r => `<li>${r.map(x => `<span>${esc(x)}</span>`).join('')}</li>`).join('');
-    $('experience').innerHTML = C.experience.map(r => `<li>${r.map(x => `<span>${esc(x)}</span>`).join('')}</li>`).join('');
-    $('software').innerHTML = C.software.map(s => `<li>${esc(s)}</li>`).join('');
-
-    /* Reel section: the Vimeo player loads on click (lighter page); embedded previews link out instead */
+    $('cv-link').href = C.cvUrl;
+    $('li-link').href = C.linkedin; $('as-link').href = C.artstation; $('as-archive').href = C.artstation;
+    if (C.imdb) { $('imdb-link').href = C.imdb; $('imdb-link').hidden = false; }
     $('reel-vimeo-link').href = C.vimeoUrl;
+    $('c-email').textContent = C.email; $('c-email').href = 'mailto:' + C.email;
+    $('c-loc').textContent = C.location;
+    $('c-phone').textContent = C.phone;
+    $('c-links').innerHTML = [['ArtStation', C.artstation], ['LinkedIn', C.linkedin], ['Vimeo', C.vimeoUrl], ['IMDb', C.imdb]]
+      .filter(l => l[1]).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
+    $('footer-copy').textContent = `© ${new Date().getFullYear()} ${C.name} — ${C.role}`;
+    $('phone-btn').addEventListener('click', () => { $('phone-btn').hidden = true; $('c-phone').hidden = false; });
+
+    /* Work grid: the first card(s) go large so rows always close evenly */
+    const n = featured.length, big = n % 3 === 1 ? 1 : n % 3 === 2 ? 2 : 0;
+    $('grid').innerHTML = featured.map((p, i) => `
+      <button class="card ${i < big ? (big === 1 ? 'card-full' : 'card-half') : ''}" type="button" data-id="${esc(p.id)}">
+        <span class="card-img"><img src="${esc(i < big ? p.cover : small(p.cover))}" alt="${esc(p.title)}" loading="${i < 3 ? 'eager' : 'lazy'}" style="object-position:${esc(p.coverPos)}"><span class="card-cta">View project</span></span>
+        <span class="card-cap"><span class="card-title">${esc(p.title)}</span><span class="card-sub">${esc(meta(p))}</span></span>
+      </button>`).join('');
+    $('more').innerHTML = more.map(p => `
+      <button class="mini" type="button" data-id="${esc(p.id)}">
+        <span class="mini-img"><img src="${esc(small(p.cover))}" alt="${esc(p.title)}" loading="lazy" style="object-position:${esc(p.coverPos)}"></span>
+        <span class="mini-title">${esc(p.title)}</span><span class="mini-sub">${esc(meta(p))}</span>
+      </button>`).join('');
+    $('more-wrap').hidden = !more.length;
+    $('beyond-grid').innerHTML = beyond.map(p => `
+      <button class="card" type="button" data-id="${esc(p.id)}">
+        <span class="card-img"><img src="${esc(small(p.cover))}" alt="${esc(p.title)}" loading="lazy" style="object-position:${esc(p.coverPos)}"><span class="card-cta">View project</span></span>
+        <span class="card-cap"><span class="card-title">${esc(p.title)}</span><span class="card-sub">${esc(p.studio ? p.studio + ' · ' : '')}${esc(meta(p))}</span></span>
+      </button>`).join('');
+    $('beyond').hidden = !beyond.length;
+
+    /* Project page */
+    const view = $('project');
+    let cur = -1, lastFocus = null;
+    const fact = (k, v) => v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : '';
+    function openProject(id, push = true) {
+      const i = P.findIndex(p => p.id === id); if (i < 0) return;
+      cur = i; const p = P[i];
+      const renders = p.images.filter(im => im.kind !== 'breakdown');
+      const breakdown = p.images.filter(im => im.kind === 'breakdown');
+      const hero = renders[0] || p.images[0];
+      $('p-hero').innerHTML = p.heroVideo
+        ? `<video src="${esc(p.heroVideo)}" poster="${esc(p.heroPoster || '')}" autoplay muted loop playsinline aria-label="${esc(p.title)} animation"></video>`
+        : hero ? `<img src="${esc(hero.src)}" alt="${esc(hero.caption || p.title)}">` : '';
+      $('p-cat').textContent = [p.category, p.year].filter(Boolean).join(' — ');
+      $('p-title').textContent = p.title;
+      $('p-summary').innerHTML = p.summary.map(t => `<p>${esc(t)}</p>`).join('');
+      $('p-facts').innerHTML = fact('Role', p.role) + fact('Software', p.software) + fact('Year', p.year) + fact(p.section ? 'Client' : 'Studio / client', p.studio) + fact('Concept', p.concept);
+      const tt = p.turntables || [];
+      $('p-turntables').hidden = !tt.length; $('p-turn-label').textContent = p.turnLabel || (p.section ? 'Video' : 'Turntable');
+      $('p-turn-grid').innerHTML = tt.map(t => `
+        <figure class="turn"><div class="reel-frame">${t.drive ? `<img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(t.drive)}&sz=w1280" alt="" loading="lazy" onerror="this.remove()">` : ''}<button class="reel-play" type="button" ${t.drive ? `data-drive="${esc(t.drive)}"` : `data-vimeo="${esc(t.vimeo)}"`} aria-label="Play video"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+        <figcaption>${esc(t.label || 'Turntable')}</figcaption></figure>`).join('');
+      $('p-renders').innerHTML = renders.slice(p.heroVideo ? 0 : 1).map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.caption || p.title)}" loading="lazy">${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('');
+      $('p-breakdown-wrap').hidden = !breakdown.length;
+      $('p-breakdown').innerHTML = breakdown.map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.caption || p.title + ' breakdown')}" loading="lazy">${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('');
+      const ext = p.link || p.artstation;
+      $('p-as').hidden = !ext; $('p-as').href = ext || '#'; $('p-as').textContent = (p.link ? (p.linkLabel || 'Case study') : 'ArtStation') + ' ↗';
+      $('p-as2').hidden = !p.link2; $('p-as2').href = p.link2 || '#'; $('p-as2').textContent = (p.link2Label || 'More') + ' ↗';
+      if (view.hidden) { lastFocus = document.activeElement; view.hidden = false; document.body.style.overflow = 'hidden'; requestAnimationFrame(() => view.classList.add('open')); }
+      $('p-scroll').scrollTop = 0; $('p-back').focus();
+      if (push) history.replaceState(null, '', '#' + p.id);
+    }
+    function closeProject() {
+      if (view.hidden) return;
+      view.classList.remove('open'); view.hidden = true; document.body.style.overflow = '';
+      $('p-turn-grid').innerHTML = '';
+      history.replaceState(null, '', '#work'); lastFocus?.focus();
+    }
+    document.addEventListener('click', e => {
+      const card = e.target.closest('[data-id]'); if (card) return openProject(card.dataset.id);
+      const tt = e.target.closest('[data-vimeo],[data-drive]');
+      if (tt) {
+        const d = tt.dataset.drive;
+        if (framed) return window.open(d ? `https://drive.google.com/file/d/${d}/view` : 'https://vimeo.com/' + tt.dataset.vimeo, '_blank', 'noopener');
+        const f = document.createElement('iframe'); f.src = d ? driveSrc(d) : vimeoSrc(tt.dataset.vimeo); f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Turntable';
+        tt.parentElement.replaceChildren(f);
+      }
+    });
+    $('p-close').addEventListener('click', closeProject);
+    $('p-back').addEventListener('click', closeProject);
+    $('p-prev').addEventListener('click', () => openProject(P[(cur - 1 + P.length) % P.length].id));
+    $('p-next').addEventListener('click', () => openProject(P[(cur + 1) % P.length].id));
+    document.addEventListener('keydown', e => {
+      if (view.hidden) return;
+      if (e.key === 'Escape') closeProject();
+      if (e.key === 'ArrowRight') $('p-next').click();
+      if (e.key === 'ArrowLeft') $('p-prev').click();
+    });
+    const fromHash = () => { const id = location.hash.slice(1); if (P.some(p => p.id === id)) openProject(id, false); else if (!view.hidden && id !== '') closeProject(); };
+    window.addEventListener('hashchange', fromHash); fromHash();
+
+    /* Reel: the Vimeo player loads only on play */
     $('reel-play').addEventListener('click', () => {
       if (framed) { window.open(C.vimeoUrl, '_blank', 'noopener'); return; }
       const f = document.createElement('iframe');
-      f.src = `https://player.vimeo.com/video/${C.vimeoId}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`;
-      f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Andrea Bellini — Demo Reel';
+      f.src = vimeoSrc(C.vimeoId); f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Andrea Bellini — Demo Reel';
       $('reel-home').replaceChildren(f);
-    });
-
-    /* Hero: Vimeo background loop on the live site, poster image as fallback */
-    if (!framed && C.vimeoId) {
-      const f = document.createElement('iframe');
-      f.src = `https://player.vimeo.com/video/${C.vimeoId}?background=1&autoplay=1&loop=1&muted=1&dnt=1`;
-      f.allow = 'autoplay; fullscreen'; f.title = 'Demo reel loop'; f.tabIndex = -1;
-      f.addEventListener('load', () => setTimeout(() => f.classList.add('ready'), 600));
-      $('hero-media').appendChild(f);
-    }
-
-    /* Projects grid */
-    $('grid').innerHTML = P.map((p, i) => `
-      <button class="poster-card" type="button" data-i="${i}">
-        <div class="poster-img-wrap">
-          <img class="poster-img" src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy" style="object-position:${esc(p.coverPos)}">
-          <div class="poster-hover"><span>View project</span></div>
-        </div>
-        <div class="poster-caption"><h3 class="poster-title">${esc(p.title)}</h3><p class="poster-sub">${esc(p.type)} · ${esc(p.year)}</p></div>
-      </button>`).join('') + `
-      <a class="poster-card poster-more" href="${esc(C.artstation)}" target="_blank" rel="noopener">
-        <div class="poster-img-wrap"><span>More work<b>artstation.com/maudit ↗</b></span></div>
-      </a>`;
-
-    /* Project modal (routes on #project-id so a project can be linked) */
-    const modal = $('project-modal');
-    let cur = -1, lastFocus = null;
-    function openModal(i, push = true) {
-      cur = (i + P.length) % P.length; const p = P[cur];
-      $('modal-meta').textContent = `${p.type} — ${p.year}`;
-      $('modal-title').textContent = p.title;
-      $('modal-tools').textContent = p.tools;
-      $('modal-desc').innerHTML = p.description.map(t => `<p>${esc(t)}</p>`).join('');
-      $('modal-as').href = p.artstation;
-      $('modal-gallery').innerHTML = p.images.map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.caption || p.title)}" loading="lazy">${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('');
-      $('modal-gallery').scrollTop = 0; modal.querySelector('.modal-panel').scrollTop = 0;
-      if (!modal.classList.contains('open')) { lastFocus = document.activeElement; modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
-      $('modal-close').focus();
-      if (push) history.replaceState(null, '', '#' + p.id);
-    }
-    function closeModal() {
-      if (!modal.classList.contains('open')) return;
-      modal.classList.remove('open'); document.body.style.overflow = '';
-      history.replaceState(null, '', '#projects'); lastFocus?.focus();
-    }
-    $('grid').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) openModal(+b.dataset.i); });
-    $('modal-close').addEventListener('click', closeModal);
-    $('modal-backdrop').addEventListener('click', closeModal);
-    $('modal-prev').addEventListener('click', () => openModal(cur - 1));
-    $('modal-next').addEventListener('click', () => openModal(cur + 1));
-    document.addEventListener('keydown', e => {
-      if (!modal.classList.contains('open')) return;
-      if (e.key === 'Escape') closeModal();
-      if (e.key === 'ArrowRight') openModal(cur + 1);
-      if (e.key === 'ArrowLeft') openModal(cur - 1);
-    });
-    const fromHash = () => { const i = P.findIndex(p => '#' + p.id === location.hash); if (i >= 0) openModal(i, false); };
-    window.addEventListener('hashchange', fromHash); fromHash();
-
-    /* Contact form: no backend yet, so it opens the visitor's mail app */
-    $('contact-form').addEventListener('submit', e => {
-      e.preventDefault();
-      const v = id => $(id).value.trim();
-      const body = `${v('f-message')}\n\n— ${v('f-name')} (${v('f-email')})`;
-      const url = `mailto:${C.email}?subject=${encodeURIComponent(v('f-subject') || 'Portfolio contact')}&body=${encodeURIComponent(body)}`;
-      try { window.location.href = url; } catch (err) {}
-      $('form-note').textContent = `Your mail app should open. If it doesn't, write to ${C.email}.`;
     });
 
     /* Header, mobile menu, scroll hint */
@@ -273,7 +321,7 @@
     document.querySelectorAll('[data-close]').forEach(a => a.addEventListener('click', () => {
       mnav.classList.remove('open'); toggle.classList.remove('active'); toggle.setAttribute('aria-expanded', false); document.body.style.overflow = '';
     }));
-    $('scroll-hint').addEventListener('click', () => $('projects').scrollIntoView({ behavior: 'smooth' }));
+    $('scroll-hint').addEventListener('click', () => $('reel').scrollIntoView({ behavior: 'smooth' }));
   }
   </script>
 </body>
