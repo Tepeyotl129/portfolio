@@ -1,455 +1,616 @@
-/* Site settings: edit text, links and credits here, without touching the HTML. */
+/* Site settings: edit text and links here, without touching the HTML. */
 window.SiteConfig = {
   name: 'Andrea Bellini',
-  tagline: '3D Generalist · VFX & Real-Time Assets',
+  role: 'Hero Asset Artist',
+  tagline: 'High-end hard surface & organic assets for cinematics, real-time and offline.',
+  availability: 'Available for remote work',
   location: 'Turin, Italy',
   email: 'andrea.bellinivfx@gmail.com',
   phone: '+39 370 306 7784',
   linkedin: 'https://www.linkedin.com/in/andreabellini-vfx/',
   artstation: 'https://www.artstation.com/maudit',
+  imdb: '', /* paste your IMDb profile URL here to show the link */
   vimeoId: '911814359',
   vimeoUrl: 'https://vimeo.com/911814359',
-  reelPoster: 'assets/img/reel-poster.jpg',
   cvUrl: 'assets/Andrea_Bellini_CV.pdf',
-  photoUrl: '', /* e.g. assets/img/andrea.jpg: leave empty to show initials */
+  photoUrl: '', /* e.g. assets/img/about/andrea.webp: leave empty to show initials */
   bio: [
-    '3D Generalist with 8+ years in VFX and real-time production. I specialise in hard-surface and organic modeling, lighting and look-development for film, TV and interactive media.',
-    'I have built hero assets for Netflix originals and major studio features, from photoreal vehicles for <em>Gran Turismo</em> to sets and environments for animation, and I currently model and texture vehicles for a AAA Unreal Engine game.'
+    'Asset artist specialised in high-end hard surface and organic modeling, with lookdev for real-time (Unreal Engine) and offline rendering (Houdini Solaris / Karma, Arnold).',
+    '8+ years across VFX, games and product: hero vehicles for <em>Gran Turismo</em>, assets for Netflix and Apple TV+ productions, and vehicles for a AAA Unreal Engine game.'
   ],
-  software: ['Blender', 'ZBrush', 'Houdini · Solaris/USD', 'Maya', 'Unreal Engine', 'Substance Painter', 'Marvelous Designer', 'Arnold', 'Karma', 'Nuke'],
+  software: [
+    ['Modeling & sculpting', 'ZBrush · Maya · Blender'],
+    ['Texturing', 'Substance Painter · TexturingXYZ'],
+    ['Lookdev & rendering', 'Houdini Solaris / Karma · Arnold · Unreal Engine']
+  ],
   credits: [
-    ['Gran Turismo', 'Sony Pictures', 'UPP'],
-    ['Conclave', 'Focus Features', 'UPP'],
-    ['Extraction 2', 'Netflix', 'UPP'],
-    ['Carry-On', 'Netflix', 'UPP'],
-    ['Five Days at Memorial', 'Apple TV+', 'UPP'],
-    ['The Rig · Season 2', 'Prime Video', 'Alps Studios'],
-    ['Those About to Die · titles', 'Peacock', 'Alps Studios'],
-    ['Woodwalkers', 'Feature film', 'Alps Studios']
-  ],
-  experience: [
-    ['2026 —', 'Senior Asset Artist', 'Forge Studios'],
-    ['2025', 'Senior Environment / Set Artist', 'DogHead Animation'],
-    ['2024 —', 'Freelance 3D Generalist', 'Turin'],
-    ['2024', '3D Generalist', 'Alps Studios'],
-    ['2022 – 24', 'Mid Asset Artist', 'UPP, Prague'],
-    ['2020 – 21', 'Junior 3D Modeler', 'Rainbow CGI']
+    ['Gran Turismo', 'Sony Pictures', 'Hero vehicle assets'],
+    ['Extraction 2', 'Netflix', 'Assets'],
+    ['Carry-On', 'Netflix', 'Assets'],
+    ['Conclave', 'Focus Features', 'Assets'],
+    ['Five Days at Memorial', 'Apple TV+', 'Assets'],
+    ['The Rig · Season 2', 'Prime Video', 'Assets, lighting support'],
+    ['AAA game (unannounced)', 'Forge Studios', 'Vehicles, Unreal Engine']
   ]
 };
+
+/* ─────────────────────────────────────────────────────────────
+   PROJECTS — edit here to add, hide or reorder work.
+   order      lower = higher on the page
+   featured   true = main grid on the home, false = "More work"
+   hidden     true = not shown anywhere (e.g. work not yet released)
+   role       what YOU did (required — every project states it)
+   software   only what was actually used; leave '' if unsure
+   studio     client / studio for production work ('' for personal)
+   concept    concept artist or source, if any
+   turntables Vimeo ids: [{ vimeo: '123456789', label: 'Neutral light' }]
+   images     kind 'render' = shown large, 'breakdown' = wireframe/UV/maps grid
+   Production work under NDA: add it here with studio + role, and only
+   images you are allowed to show.
+   ───────────────────────────────────────────────────────────── */
 window.PortfolioProjects = [
+  {
+    "id": "lancia-037",
+    "title": "Lancia 037 Martini",
+    "order": 1,
+    "featured": true,
+    "hidden": true,
+    "category": "Hard surface",
+    "year": 2027,
+    "role": "Personal project — modeling, USD asset, lookdev",
+    "software": "Houdini (Solaris / USD) · Karma",
+    "concept": "",
+    "studio": "",
+    "summary": [
+      "Hero asset in progress. A cinematic shot, \"L'accensione\", in Unreal Engine follows."
+    ],
+    "cover": "",
+    "coverPos": "center",
+    "turntables": [],
+    "images": [],
+    "artstation": ""
+  },
   {
     "id": "elf",
     "title": "Elf",
-    "type": "Character · Real-time",
+    "order": 2,
+    "featured": true,
+    "hidden": false,
+    "category": "Organic",
     "year": 2025,
-    "cover": "assets/img/elf/01.jpg",
-    "coverPos": "4% center",
-    "tools": "ZBrush · Substance Painter · Unreal Engine 5",
-    "description": [
-      "Thrilled to share my latest personal project! As a huge Harry Potter fan, I was instantly captivated by this amazing concept from Rob Bliss (https://www.robbliss.com/images/RB-Film-Gallery/Rob-Bliss-Film-107.jpeg) and knew I had to bring this character to life.",
-      "While initially planned for Arnold, I decided to challenge myself by transitioning the project to Unreal Engine as part of my learning journey. To my pleasant surprise, the transfer was smoother than expected!",
-      "I'm incredibly satisfied with the outcome for my first Unreal Engine project and already eager to dive into my next. The real-time look development stage and Path Tracing render for greater quality were game-changers for me.",
-      "Hope you like it!",
-      "https://www.artstation.com/robbliss"
+    "role": "Personal project",
+    "software": "ZBrush · Unreal Engine 5 (Path Tracing)",
+    "concept": "Rob Bliss",
+    "studio": "",
+    "summary": [
+      "Character from a 2D concept. Sculpted in ZBrush; lookdev and final frames in Unreal Engine 5 with Path Tracing."
     ],
-    "artstation": "https://www.artstation.com/artwork/zxqP66",
+    "cover": "assets/img/elf/01.webp",
+    "coverPos": "18% center",
+    "turntables": [],
     "images": [
       {
-        "src": "assets/img/elf/01.jpg",
-        "caption": ""
+        "src": "assets/img/elf/01.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/elf/02.jpg",
-        "caption": ""
+        "src": "assets/img/elf/02.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/elf/03.jpg",
-        "caption": ""
+        "src": "assets/img/elf/03.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/elf/04.jpg",
-        "caption": ""
+        "src": "assets/img/elf/04.webp",
+        "caption": "",
+        "kind": "breakdown"
       },
       {
-        "src": "assets/img/elf/05.jpg",
-        "caption": ""
+        "src": "assets/img/elf/05.webp",
+        "caption": "",
+        "kind": "breakdown"
       },
       {
-        "src": "assets/img/elf/06.jpg",
-        "caption": ""
+        "src": "assets/img/elf/06.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/elf/07.jpg",
-        "caption": ""
+        "src": "assets/img/elf/07.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/elf/08.jpg",
-        "caption": ""
+        "src": "assets/img/elf/08.webp",
+        "caption": "",
+        "kind": "render"
       }
-    ]
-  },
-  {
-    "id": "jewelry-box",
-    "title": "Jewelry Box",
-    "type": "Real-time asset",
-    "year": 2026,
-    "cover": "assets/img/jewelry-box/02.jpg",
-    "coverPos": "72% center",
-    "tools": "Blender · ZBrush · Marmoset Toolbag · Substance Painter · Unreal Engine 5 · DaVinci Resolve",
-    "description": [
-      "Hello! I’m happy to share my latest personal project.",
-      "This project started as a test of a full high-poly to low-poly workflow for real-time.",
-      "I made a simple blockout in Blender, then sculpted the high-poly elements in ZBrush. I created the low poly (2,500 tris) and UVs in Blender, baked the utility maps in Marmoset Toolbag, and textured the asset in Substance Painter.",
-      "I then rigged the asset with a simple armature in Blender, created a basic opening animation, and imported it into Unreal Engine 5 as a skeletal mesh. In Unreal, I did some look-dev, including a subtle fuzz mask for the velvet material, and set everything up for rendering.",
-      "Finally, I did some compositing and grading in DaVinci Resolve for the first beauty shot."
     ],
-    "artstation": "https://www.artstation.com/artwork/zzzdb2",
-    "images": [
-      {
-        "src": "assets/img/jewelry-box/01.jpg",
-        "caption": "Still – Unreal Engine 5 (Lumen)"
-      },
-      {
-        "src": "assets/img/jewelry-box/02.jpg",
-        "caption": "Still – Unreal Engine 5 (Lumen)"
-      },
-      {
-        "src": "assets/img/jewelry-box/03.jpg",
-        "caption": "Still – Unreal Engine 5 (Lumen)"
-      },
-      {
-        "src": "assets/img/jewelry-box/04.jpg",
-        "caption": "Breakdown: 2,500 tris · 1 material · 1 texture set 2K"
-      },
-      {
-        "src": "assets/img/jewelry-box/05.jpg",
-        "caption": "High-poly sculpt – ZBrush"
-      },
-      {
-        "src": "assets/img/jewelry-box/06.jpg",
-        "caption": "High-poly sculpt – ZBrush"
-      }
-    ]
+    "artstation": "https://www.artstation.com/artwork/zxqP66"
   },
   {
     "id": "hakkerskaldyr",
     "title": "Hakkerskaldyr",
-    "type": "Creature",
+    "order": 3,
+    "featured": true,
+    "hidden": false,
+    "category": "Organic",
     "year": 2024,
-    "cover": "assets/img/hakkerskaldyr/05.jpg",
-    "coverPos": "center 25%",
-    "tools": "ZBrush · Substance Painter",
-    "description": [
-      "Hello! i'm really happy to finally post this character. The goal was to design a creature that would belong in the world of LOTR."
+    "role": "Personal project — own design",
+    "software": "",
+    "concept": "",
+    "studio": "",
+    "summary": [
+      "Creature designed to belong in the world of The Lord of the Rings."
     ],
-    "artstation": "https://www.artstation.com/artwork/wrJ6BZ",
+    "cover": "assets/img/hakkerskaldyr/02.webp",
+    "coverPos": "center 30%",
+    "turntables": [],
     "images": [
       {
-        "src": "assets/img/hakkerskaldyr/01.jpg",
-        "caption": ""
+        "src": "assets/img/hakkerskaldyr/01.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/hakkerskaldyr/02.jpg",
-        "caption": ""
+        "src": "assets/img/hakkerskaldyr/02.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/hakkerskaldyr/03.jpg",
-        "caption": ""
+        "src": "assets/img/hakkerskaldyr/03.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/hakkerskaldyr/04.jpg",
-        "caption": ""
+        "src": "assets/img/hakkerskaldyr/04.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/hakkerskaldyr/05.jpg",
-        "caption": ""
+        "src": "assets/img/hakkerskaldyr/05.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/hakkerskaldyr/06.jpg",
-        "caption": ""
+        "src": "assets/img/hakkerskaldyr/06.webp",
+        "caption": "",
+        "kind": "breakdown"
       }
-    ]
-  },
-  {
-    "id": "portrait",
-    "title": "Portrait",
-    "type": "Likeness · Grooming",
-    "year": 2022,
-    "cover": "assets/img/portrait/01.jpg",
-    "coverPos": "center 35%",
-    "tools": "ZBrush · TexturingXYZ · XGen · Maya · Arnold",
-    "description": [
-      "Hi! Here's my latest personal work. This was an exercise to get more familiar using TexturingXYZ workflow and get better with xgen. Modeled in Zbrush and rendered in Arnold. Hope you like it!"
     ],
-    "artstation": "https://www.artstation.com/artwork/NG2qkq",
-    "images": [
-      {
-        "src": "assets/img/portrait/01.jpg",
-        "caption": ""
-      },
-      {
-        "src": "assets/img/portrait/02.jpg",
-        "caption": ""
-      },
-      {
-        "src": "assets/img/portrait/03.jpg",
-        "caption": ""
-      },
-      {
-        "src": "assets/img/portrait/04.jpg",
-        "caption": ""
-      }
-    ]
+    "artstation": "https://www.artstation.com/artwork/wrJ6BZ"
   },
   {
-    "id": "mountain",
-    "title": "Mountain",
-    "type": "Environment · USD",
+    "id": "jewelry-box",
+    "title": "Jewelry Box",
+    "order": 5,
+    "featured": true,
+    "hidden": false,
+    "category": "Hard surface · Real-time",
     "year": 2026,
-    "cover": "assets/img/mountain/cover.jpg",
-    "coverPos": "45% center",
-    "tools": "Houdini (Solaris / USD) · Karma · Megascans · Fusion",
-    "description": [
-      "Hello! I’m excited to share my first personal environment project. To push myself even further, this was also my first time working with a USD-based workflow in Houdini.",
-      "The project was made entirely in Houdini and Fusion (DaVinci Resolve) for comp. For the scattering, i used Megascan assets. Unfortunately i had to render with low samples because my machine was begging for mercy and I didn't want the renders to take more than a night's sleep , but I'm still satisfied with the result.",
-      "Anyway, i put some time to put together a small breakdown of the process. Hope you guys like it!"
+    "role": "Personal project",
+    "software": "Blender · ZBrush · Marmoset Toolbag · Substance Painter · Unreal Engine 5 · DaVinci Resolve",
+    "concept": "",
+    "studio": "",
+    "summary": [
+      "High-to-low poly real-time asset: 2,500 tris, one material, one texture set.",
+      "Rigged opening animation; lookdev in Unreal Engine 5 with a fuzz mask for the velvet."
     ],
-    "artstation": "https://www.artstation.com/artwork/zxZ006",
+    "cover": "assets/img/jewelry-box/02.webp",
+    "coverPos": "72% center",
+    "turntables": [],
     "images": [
       {
-        "src": "assets/img/mountain/01.jpg",
-        "caption": "References"
+        "src": "assets/img/jewelry-box/01.webp",
+        "caption": "Still – Unreal Engine 5 (Lumen)",
+        "kind": "render"
       },
       {
-        "src": "assets/img/mountain/02.jpg",
-        "caption": "Background Breakdown"
+        "src": "assets/img/jewelry-box/02.webp",
+        "caption": "Still – Unreal Engine 5 (Lumen)",
+        "kind": "render"
       },
       {
-        "src": "assets/img/mountain/03.jpg",
-        "caption": "Foreground Breakdown"
+        "src": "assets/img/jewelry-box/03.webp",
+        "caption": "Still – Unreal Engine 5 (Lumen)",
+        "kind": "render"
       },
       {
-        "src": "assets/img/mountain/04.jpg",
-        "caption": "Foreground Material Setup"
+        "src": "assets/img/jewelry-box/04.webp",
+        "caption": "Breakdown: 2,500 tris · 1 material · 1 texture set 2K",
+        "kind": "breakdown"
       },
       {
-        "src": "assets/img/mountain/05.jpg",
-        "caption": "Procedural House Setup"
+        "src": "assets/img/jewelry-box/05.webp",
+        "caption": "High-poly sculpt – ZBrush",
+        "kind": "breakdown"
       },
       {
-        "src": "assets/img/mountain/06.jpg",
-        "caption": "Solaris Setup"
-      },
-      {
-        "src": "assets/img/mountain/07.jpg",
-        "caption": "Grass Component Builder with Variants"
+        "src": "assets/img/jewelry-box/06.webp",
+        "caption": "High-poly sculpt – ZBrush",
+        "kind": "breakdown"
       }
-    ]
-  },
-  {
-    "id": "ichigo",
-    "title": "Ichigo",
-    "type": "Character · Work in progress",
-    "year": 2024,
-    "cover": "assets/img/ichigo/01.jpg",
-    "coverPos": "center 15%",
-    "tools": "ZBrush · Maya · Substance Painter",
-    "description": [
-      "Bleach: Ichigo - WIP This project is inspired by one of my all-time favorite anime series, Bleach, specifically based on Ichigo. For this project, my goal is to create a highly realistic version of Ichigo that could fit seamlessly into a live-action Bleach movie. It’s been a fun challenge trying to reimagine the anime aesthetic in a way that feels believable in a real-world setting. I’ll keep you posted as the project evolves."
     ],
-    "artstation": "https://www.artstation.com/artwork/P6Gm8L",
-    "images": [
-      {
-        "src": "assets/img/ichigo/01.jpg",
-        "caption": ""
-      },
-      {
-        "src": "assets/img/ichigo/02.jpg",
-        "caption": ""
-      },
-      {
-        "src": "assets/img/ichigo/03.jpg",
-        "caption": ""
-      },
-      {
-        "src": "assets/img/ichigo/04.jpg",
-        "caption": ""
-      }
-    ]
-  },
-  {
-    "id": "mordred",
-    "title": "Mordred",
-    "type": "Stylized character",
-    "year": 2019,
-    "cover": "assets/img/mordred/02.jpg",
-    "coverPos": "center 40%",
-    "tools": "ZBrush · Maya · Substance Painter",
-    "description": [
-      "Hi! This is a project started for the last AS challenge that i didn't bring till the end, however, i've decided to finish it anyway and i'm very happy for that because i've learned a lot during the process. The concept is from the amazing Tony Sart: https://www.artstation.com/artwork/oOd3Kz Enjoy!"
-    ],
-    "artstation": "https://www.artstation.com/artwork/BmLVm4",
-    "images": [
-      {
-        "src": "assets/img/mordred/01.jpg",
-        "caption": ""
-      },
-      {
-        "src": "assets/img/mordred/02.jpg",
-        "caption": ""
-      },
-      {
-        "src": "assets/img/mordred/03.jpg",
-        "caption": ""
-      },
-      {
-        "src": "assets/img/mordred/04.jpg",
-        "caption": ""
-      },
-      {
-        "src": "assets/img/mordred/05.jpg",
-        "caption": ""
-      },
-      {
-        "src": "assets/img/mordred/06.jpg",
-        "caption": ""
-      },
-      {
-        "src": "assets/img/mordred/07.jpg",
-        "caption": ""
-      }
-    ]
+    "artstation": "https://www.artstation.com/artwork/zzzdb2"
   },
   {
     "id": "gebaur-storer",
     "title": "Gebaur Störer",
-    "type": "Hard-surface",
+    "order": 6,
+    "featured": true,
+    "hidden": false,
+    "category": "Hard surface",
     "year": 2019,
-    "cover": "assets/img/gebaur-storer/03.jpg",
-    "coverPos": "center",
-    "tools": "Maya (Sub-D) · Substance Painter",
-    "description": [
-      "Hi! New personal project to exercise my sub-d modeling skill. The model is based on the amazing concept by Lars Sowig: https://www.artstation.com/artwork/XB1Km0"
+    "role": "Personal project — sub-d modeling",
+    "software": "",
+    "concept": "Lars Sowig",
+    "studio": "",
+    "summary": [
+      "Sub-d hard surface modeling study."
     ],
-    "artstation": "https://www.artstation.com/artwork/XB8WVD",
+    "cover": "assets/img/gebaur-storer/03.webp",
+    "coverPos": "center",
+    "turntables": [],
     "images": [
       {
-        "src": "assets/img/gebaur-storer/01.jpg",
-        "caption": ""
+        "src": "assets/img/gebaur-storer/01.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/gebaur-storer/02.jpg",
-        "caption": ""
+        "src": "assets/img/gebaur-storer/02.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/gebaur-storer/03.jpg",
-        "caption": ""
+        "src": "assets/img/gebaur-storer/03.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/gebaur-storer/04.jpg",
-        "caption": ""
+        "src": "assets/img/gebaur-storer/04.webp",
+        "caption": "",
+        "kind": "breakdown"
       },
       {
-        "src": "assets/img/gebaur-storer/05.jpg",
-        "caption": ""
+        "src": "assets/img/gebaur-storer/05.webp",
+        "caption": "",
+        "kind": "breakdown"
       }
-    ]
+    ],
+    "artstation": "https://www.artstation.com/artwork/XB8WVD"
+  },
+  {
+    "id": "portrait",
+    "title": "Portrait",
+    "order": 7,
+    "featured": true,
+    "hidden": false,
+    "category": "Organic",
+    "year": 2022,
+    "role": "Personal project — skin (TexturingXYZ), grooming (XGen)",
+    "software": "ZBrush · TexturingXYZ · Maya XGen · Arnold",
+    "concept": "",
+    "studio": "",
+    "summary": [
+      "Skin with the TexturingXYZ workflow and XGen grooming. Sculpted in ZBrush, rendered in Arnold."
+    ],
+    "cover": "assets/img/portrait/01.webp",
+    "coverPos": "center 35%",
+    "turntables": [],
+    "images": [
+      {
+        "src": "assets/img/portrait/01.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/portrait/02.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/portrait/03.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/portrait/04.webp",
+        "caption": "",
+        "kind": "breakdown"
+      }
+    ],
+    "artstation": "https://www.artstation.com/artwork/NG2qkq"
+  },
+  {
+    "id": "ichigo",
+    "title": "Ichigo",
+    "order": 20,
+    "featured": false,
+    "hidden": false,
+    "category": "Organic · WIP",
+    "year": 2024,
+    "role": "Personal project",
+    "software": "",
+    "concept": "Based on Bleach",
+    "studio": "",
+    "summary": [
+      "Work in progress: a photoreal Ichigo meant to fit a live-action film."
+    ],
+    "cover": "assets/img/ichigo/01.webp",
+    "coverPos": "center 15%",
+    "turntables": [],
+    "images": [
+      {
+        "src": "assets/img/ichigo/01.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/ichigo/02.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/ichigo/03.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/ichigo/04.webp",
+        "caption": "",
+        "kind": "render"
+      }
+    ],
+    "artstation": "https://www.artstation.com/artwork/P6Gm8L"
+  },
+  {
+    "id": "mountain",
+    "title": "Mountain",
+    "order": 21,
+    "featured": false,
+    "hidden": false,
+    "category": "Environment · USD",
+    "year": 2026,
+    "role": "Personal project",
+    "software": "Houdini (Solaris / USD) · Megascans · Fusion",
+    "concept": "",
+    "studio": "",
+    "summary": [
+      "Environment built entirely in Houdini with a USD workflow; Megascans scattering, comp in Fusion."
+    ],
+    "cover": "assets/img/mountain/cover.webp",
+    "coverPos": "45% center",
+    "turntables": [],
+    "images": [
+      {
+        "src": "assets/img/mountain/01.webp",
+        "caption": "References",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/mountain/02.webp",
+        "caption": "Background Breakdown",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/mountain/03.webp",
+        "caption": "Foreground Breakdown",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/mountain/04.webp",
+        "caption": "Foreground Material Setup",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/mountain/05.webp",
+        "caption": "Procedural House Setup",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/mountain/06.webp",
+        "caption": "Solaris Setup",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/mountain/07.webp",
+        "caption": "Grass Component Builder with Variants",
+        "kind": "breakdown"
+      }
+    ],
+    "artstation": "https://www.artstation.com/artwork/zxZ006"
+  },
+  {
+    "id": "mordred",
+    "title": "Mordred",
+    "order": 22,
+    "featured": false,
+    "hidden": false,
+    "category": "Stylized character",
+    "year": 2019,
+    "role": "Personal project",
+    "software": "",
+    "concept": "Tony Sart",
+    "studio": "",
+    "summary": [
+      "Stylized character."
+    ],
+    "cover": "assets/img/mordred/02.webp",
+    "coverPos": "center 40%",
+    "turntables": [],
+    "images": [
+      {
+        "src": "assets/img/mordred/01.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/mordred/02.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/mordred/03.webp",
+        "caption": "",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/mordred/04.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/mordred/05.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/mordred/06.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/mordred/07.webp",
+        "caption": "",
+        "kind": "render"
+      }
+    ],
+    "artstation": "https://www.artstation.com/artwork/BmLVm4"
   },
   {
     "id": "faun",
     "title": "Pan's Labyrinth Faun",
-    "type": "Stylized character",
+    "order": 23,
+    "featured": false,
+    "hidden": false,
+    "category": "Stylized character",
     "year": 2018,
-    "cover": "assets/img/faun/01.jpg",
-    "coverPos": "center",
-    "tools": "ZBrush",
-    "description": [
-      "Hi! This is the faun of the movie Pan's Labyrinth. This character is based on a concept by Piper Thibodeau. https://www.artstation.com/artwork/QXP5l Started as a speed sculpt exercise, i decided to finalyze the model because i was really liking the aesthetics that Piper gave to this character!"
+    "role": "Personal project",
+    "software": "",
+    "concept": "Piper Thibodeau",
+    "studio": "",
+    "summary": [
+      "Speed sculpt taken to a finished model."
     ],
-    "artstation": "https://www.artstation.com/artwork/XBew0a",
+    "cover": "assets/img/faun/01.webp",
+    "coverPos": "center",
+    "turntables": [],
     "images": [
       {
-        "src": "assets/img/faun/01.jpg",
-        "caption": ""
+        "src": "assets/img/faun/01.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/faun/02.jpg",
-        "caption": ""
+        "src": "assets/img/faun/02.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/faun/03.jpg",
-        "caption": ""
+        "src": "assets/img/faun/03.webp",
+        "caption": "",
+        "kind": "render"
       }
-    ]
+    ],
+    "artstation": "https://www.artstation.com/artwork/XBew0a"
   },
   {
     "id": "minotaur",
     "title": "Minotaur",
-    "type": "Anatomy study",
+    "order": 24,
+    "featured": false,
+    "hidden": false,
+    "category": "Anatomy study",
     "year": 2024,
-    "cover": "assets/img/minotaur/01.jpg",
-    "coverPos": "58% 30%",
-    "tools": "ZBrush",
-    "description": [
-      "Quick Anatomy study."
+    "role": "Personal project",
+    "software": "",
+    "concept": "",
+    "studio": "",
+    "summary": [
+      "Quick anatomy study."
     ],
-    "artstation": "https://www.artstation.com/artwork/5W18AA",
+    "cover": "assets/img/minotaur/01.webp",
+    "coverPos": "58% 30%",
+    "turntables": [],
     "images": [
       {
-        "src": "assets/img/minotaur/01.jpg",
-        "caption": ""
+        "src": "assets/img/minotaur/01.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/minotaur/02.jpg",
-        "caption": ""
+        "src": "assets/img/minotaur/02.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/minotaur/03.jpg",
-        "caption": ""
+        "src": "assets/img/minotaur/03.webp",
+        "caption": "",
+        "kind": "render"
       }
-    ]
+    ],
+    "artstation": "https://www.artstation.com/artwork/5W18AA"
   },
   {
     "id": "anatomy-study",
     "title": "Anatomy Study",
-    "type": "Anatomy study",
+    "order": 25,
+    "featured": false,
+    "hidden": false,
+    "category": "Anatomy study",
     "year": 2020,
-    "cover": "assets/img/anatomy-study/06.jpg",
-    "coverPos": "58% center",
-    "tools": "ZBrush",
-    "description": [
-      "Small project to get better at anatomy."
+    "role": "Personal project",
+    "software": "",
+    "concept": "",
+    "studio": "",
+    "summary": [
+      "Anatomy study."
     ],
-    "artstation": "https://www.artstation.com/artwork/e0bwWP",
+    "cover": "assets/img/anatomy-study/06.webp",
+    "coverPos": "58% center",
+    "turntables": [],
     "images": [
       {
-        "src": "assets/img/anatomy-study/01.jpg",
-        "caption": ""
+        "src": "assets/img/anatomy-study/01.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/anatomy-study/02.jpg",
-        "caption": ""
+        "src": "assets/img/anatomy-study/02.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/anatomy-study/03.jpg",
-        "caption": ""
+        "src": "assets/img/anatomy-study/03.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/anatomy-study/04.jpg",
-        "caption": ""
+        "src": "assets/img/anatomy-study/04.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/anatomy-study/05.jpg",
-        "caption": ""
+        "src": "assets/img/anatomy-study/05.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/anatomy-study/06.jpg",
-        "caption": ""
+        "src": "assets/img/anatomy-study/06.webp",
+        "caption": "",
+        "kind": "render"
       },
       {
-        "src": "assets/img/anatomy-study/07.jpg",
-        "caption": ""
+        "src": "assets/img/anatomy-study/07.webp",
+        "caption": "",
+        "kind": "render"
       }
-    ]
+    ],
+    "artstation": "https://www.artstation.com/artwork/e0bwWP"
   }
 ];
