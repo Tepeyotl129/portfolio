@@ -23,6 +23,7 @@
   <header id="header">
     <a href="#hero" class="nav-logo">Andrea Bellini</a>
     <nav class="nav-links" aria-label="Main">
+      <a href="#film" class="nav-link">Film</a>
       <a href="#reel" class="nav-link">Reel</a>
       <a href="#work" class="nav-link">Work</a>
       <a href="#beyond" class="nav-link">Beyond</a>
@@ -34,6 +35,7 @@
 
   <div class="mobile-nav" id="mobile-nav">
     <a href="#hero" class="mobile-link" data-close>Home</a>
+    <a href="#film" class="mobile-link" data-close>Film &amp; series</a>
     <a href="#reel" class="mobile-link" data-close>Reel</a>
     <a href="#work" class="mobile-link" data-close>Work</a>
     <a href="#beyond" class="mobile-link" data-close>Beyond film &amp; games</a>
@@ -92,9 +94,21 @@
           <a class="btn" href="#work">View work</a>
         </div>
       </div>
-      <button class="scroll-hint" id="scroll-hint" type="button" aria-label="Scroll to reel">
+      <button class="scroll-hint" id="scroll-hint" type="button" aria-label="Scroll to film &amp; series">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
       </button>
+    </section>
+
+    <!-- ══ FILM & SERIES ══ -->
+    <section class="section-pad film-section" id="film">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Film &amp; series</h2>
+          <a class="head-link" id="film-imdb" href="#" target="_blank" rel="noopener">Full credits on IMDb ↗</a>
+        </div>
+        <p class="section-lede">Asset work for feature films and premium series at <span class="hl">UPP</span> (Prague) and <span class="hl">Alps Studios</span> (Turin).</p>
+        <ol class="film-grid" id="film-grid"></ol>
+      </div>
     </section>
 
     <!-- ══ REEL ══ -->
@@ -149,8 +163,6 @@
         <div>
           <div class="about-statement" id="bio"></div>
           <dl class="skills" id="software"></dl>
-          <h3 class="sub-title">Selected production credits</h3>
-          <ul class="credits" id="credits"></ul>
           <div class="btn-row">
             <a class="btn btn-primary" id="cv-link" href="#" target="_blank" rel="noopener">Download CV</a>
             <a class="btn" id="li-link" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -206,7 +218,16 @@
     $('photo').innerHTML = C.photoUrl ? `<img src="${esc(C.photoUrl)}" alt="${esc(C.name)} harvesting olives" loading="lazy">` : `<span class="photo-initials">AB</span>`;
     if (C.photoUrl && C.photoCaption) { $('photo-cap').textContent = C.photoCaption; $('photo-cap').hidden = false; }
     $('software').innerHTML = C.software.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
-    $('credits').innerHTML = C.credits.map(r => `<li>${r.map(x => `<span>${esc(x)}</span>`).join('')}</li>`).join('');
+    $('film-grid').innerHTML = (C.productions || []).map(f => `
+      <li class="film${f.still ? ' has-still' : ''}">
+        ${f.still ? `<img src="${esc(f.still)}" alt="${esc(f.title)}" loading="lazy">` : ''}
+        <span class="film-meta">${esc(f.network)} · ${esc(f.year)}</span>
+        <span class="film-title">${esc(f.title)}</span>
+        <span class="film-role">${esc(f.role)}</span>
+        <span class="film-studio">${esc(f.studio)}</span>
+        ${f.reelAt != null ? `<a class="film-reel" href="#reel" data-reel-at="${esc(f.reelAt)}">▶ See it in the reel</a>` : ''}
+      </li>`).join('');
+    $('film-imdb').href = C.imdb || '#'; $('film-imdb').hidden = !C.imdb;
     $('cv-link').href = C.cvUrl;
     $('li-link').href = C.linkedin; $('as-link').href = C.artstation; $('as-archive').href = C.artstation;
     if (C.imdb) { $('imdb-link').href = C.imdb; $('imdb-link').hidden = false; }
@@ -321,7 +342,7 @@
     document.querySelectorAll('[data-close]').forEach(a => a.addEventListener('click', () => {
       mnav.classList.remove('open'); toggle.classList.remove('active'); toggle.setAttribute('aria-expanded', false); document.body.style.overflow = '';
     }));
-    $('scroll-hint').addEventListener('click', () => $('reel').scrollIntoView({ behavior: 'smooth' }));
+    $('scroll-hint').addEventListener('click', () => $('film').scrollIntoView({ behavior: 'smooth' }));
   }
   </script>
 </body>
