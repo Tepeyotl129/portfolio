@@ -193,15 +193,6 @@
       $('reel-home').replaceChildren(f);
     });
 
-    /* Hero: Vimeo background loop on the live site, poster image as fallback */
-    if (!framed && C.vimeoId) {
-      const f = document.createElement('iframe');
-      f.src = `https://player.vimeo.com/video/${C.vimeoId}?background=1&autoplay=1&loop=1&muted=1&dnt=1`;
-      f.allow = 'autoplay; fullscreen'; f.title = 'Demo reel loop'; f.tabIndex = -1;
-      f.addEventListener('load', () => setTimeout(() => f.classList.add('ready'), 600));
-      $('hero-media').appendChild(f);
-    }
-
     /* Projects grid */
     $('grid').innerHTML = P.map((p, i) => `
       <button class="poster-card" type="button" data-i="${i}">

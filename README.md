@@ -3,7 +3,7 @@
 Static site, no build step. Open `index.html` in a browser or deploy the folder as-is (GitHub Pages, Netlify, any host).
 
 ## Structure
-- `index.html` — Home: hero (Vimeo reel as background loop, still image as fallback), Projects grid with project modal, About (bio, credits, experience, software), Contact, footer.
+- `index.html` — Home: hero (still render), Demo reel (Vimeo player, starts on play), Projects grid with project modal, About (bio, credits, experience, software), Contact, footer.
 - `reel.html` — full Vimeo player for the demo reel.
 - `config.js` — **all content lives here**: name, links, bio, credits, and the `PortfolioProjects` list (title, type, year, tools, description, images). Edit this file to change the site.
 - `style.css` — colours and fonts are CSS variables at the top.
