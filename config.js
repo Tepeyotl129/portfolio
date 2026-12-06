@@ -26,11 +26,11 @@ window.SiteConfig = {
   ],
   /* Film & series: shown right under the hero. still = optional frame (assets/img/film/...), reelAt = optional reel timecode in seconds */
   productions: [
-    { title: 'Gran Turismo', network: 'Sony Pictures', year: 2023, studio: 'UPP', role: 'Hero vehicle assets — modeling, texturing, lookdev', still: '', reelAt: null },
-    { title: 'Conclave', network: 'Focus Features', year: 2024, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: '', reelAt: null },
-    { title: 'Extraction 2', network: 'Netflix', year: 2023, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: '', reelAt: null },
-    { title: 'Carry-On', network: 'Netflix', year: 2024, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: '', reelAt: null },
-    { title: 'Five Days at Memorial', network: 'Apple TV+', year: 2022, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: '', reelAt: null },
+    { title: 'Gran Turismo', network: 'Sony Pictures', year: 2023, studio: 'UPP', role: 'Hero vehicle assets — modeling, texturing, lookdev', still: 'assets/img/film/gran-turismo.webp', reelAt: null },
+    { title: 'Conclave', network: 'Focus Features', year: 2024, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: 'assets/img/film/conclave.webp', reelAt: null },
+    { title: 'Extraction 2', network: 'Netflix', year: 2023, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: 'assets/img/film/extraction-2.webp', reelAt: null },
+    { title: 'Carry-On', network: 'Netflix', year: 2024, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: 'assets/img/film/carry-on.webp', reelAt: null },
+    { title: 'Five Days at Memorial', network: 'Apple TV+', year: 2022, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: 'assets/img/film/five-days-at-memorial.webp', reelAt: null },
     { title: 'The Rig · Season 2', network: 'Prime Video', year: 2025, studio: 'Alps Studios', role: 'Assets, lighting support', still: '', reelAt: null },
     { title: 'Those About to Die', network: 'Peacock', year: 2024, studio: 'Alps Studios', role: 'Title sequence assets', still: '', reelAt: null },
     { title: 'Woodwalkers', network: 'Feature film', year: 2024, studio: 'Alps Studios', role: 'Assets', still: '', reelAt: null }
