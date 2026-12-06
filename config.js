@@ -43,7 +43,7 @@ window.PortfolioProjects = [
     "type": "Character · Real-time",
     "year": 2025,
     "cover": "assets/img/elf/01.jpg",
-    "coverPos": "center 20%",
+    "coverPos": "4% center",
     "tools": "ZBrush · Substance Painter · Unreal Engine 5",
     "description": [
       "Thrilled to share my latest personal project! As a huge Harry Potter fan, I was instantly captivated by this amazing concept from Rob Bliss (https://www.robbliss.com/images/RB-Film-Gallery/Rob-Bliss-Film-107.jpeg) and knew I had to bring this character to life.",
@@ -93,8 +93,8 @@ window.PortfolioProjects = [
     "title": "Jewelry Box",
     "type": "Real-time asset",
     "year": 2026,
-    "cover": "assets/img/jewelry-box/01.jpg",
-    "coverPos": "center",
+    "cover": "assets/img/jewelry-box/02.jpg",
+    "coverPos": "72% center",
     "tools": "Blender · ZBrush · Marmoset Toolbag · Substance Painter · Unreal Engine 5 · DaVinci Resolve",
     "description": [
       "Hello! I’m happy to share my latest personal project.",
@@ -136,8 +136,8 @@ window.PortfolioProjects = [
     "title": "Hakkerskaldyr",
     "type": "Creature",
     "year": 2024,
-    "cover": "assets/img/hakkerskaldyr/01.jpg",
-    "coverPos": "center 30%",
+    "cover": "assets/img/hakkerskaldyr/05.jpg",
+    "coverPos": "center 25%",
     "tools": "ZBrush · Substance Painter",
     "description": [
       "Hello! i'm really happy to finally post this character. The goal was to design a creature that would belong in the world of LOTR."
@@ -176,7 +176,7 @@ window.PortfolioProjects = [
     "type": "Likeness · Grooming",
     "year": 2022,
     "cover": "assets/img/portrait/01.jpg",
-    "coverPos": "center",
+    "coverPos": "center 35%",
     "tools": "ZBrush · TexturingXYZ · XGen · Maya · Arnold",
     "description": [
       "Hi! Here's my latest personal work. This was an exercise to get more familiar using TexturingXYZ workflow and get better with xgen. Modeled in Zbrush and rendered in Arnold. Hope you like it!"
@@ -206,8 +206,8 @@ window.PortfolioProjects = [
     "title": "Mountain",
     "type": "Environment · USD",
     "year": 2026,
-    "cover": "assets/img/mountain/01.jpg",
-    "coverPos": "center",
+    "cover": "assets/img/mountain/cover.jpg",
+    "coverPos": "45% center",
     "tools": "Houdini (Solaris / USD) · Karma · Megascans · Fusion",
     "description": [
       "Hello! I’m excited to share my first personal environment project. To push myself even further, this was also my first time working with a USD-based workflow in Houdini.",
@@ -252,7 +252,7 @@ window.PortfolioProjects = [
     "type": "Character · Work in progress",
     "year": 2024,
     "cover": "assets/img/ichigo/01.jpg",
-    "coverPos": "center 25%",
+    "coverPos": "center 15%",
     "tools": "ZBrush · Maya · Substance Painter",
     "description": [
       "Bleach: Ichigo - WIP This project is inspired by one of my all-time favorite anime series, Bleach, specifically based on Ichigo. For this project, my goal is to create a highly realistic version of Ichigo that could fit seamlessly into a live-action Bleach movie. It’s been a fun challenge trying to reimagine the anime aesthetic in a way that feels believable in a real-world setting. I’ll keep you posted as the project evolves."
@@ -282,8 +282,8 @@ window.PortfolioProjects = [
     "title": "Mordred",
     "type": "Stylized character",
     "year": 2019,
-    "cover": "assets/img/mordred/01.jpg",
-    "coverPos": "center",
+    "cover": "assets/img/mordred/02.jpg",
+    "coverPos": "center 40%",
     "tools": "ZBrush · Maya · Substance Painter",
     "description": [
       "Hi! This is a project started for the last AS challenge that i didn't bring till the end, however, i've decided to finish it anyway and i'm very happy for that because i've learned a lot during the process. The concept is from the amazing Tony Sart: https://www.artstation.com/artwork/oOd3Kz Enjoy!"
@@ -388,7 +388,7 @@ window.PortfolioProjects = [
     "type": "Anatomy study",
     "year": 2024,
     "cover": "assets/img/minotaur/01.jpg",
-    "coverPos": "center 20%",
+    "coverPos": "58% 30%",
     "tools": "ZBrush",
     "description": [
       "Quick Anatomy study."
@@ -414,8 +414,8 @@ window.PortfolioProjects = [
     "title": "Anatomy Study",
     "type": "Anatomy study",
     "year": 2020,
-    "cover": "assets/img/anatomy-study/01.jpg",
-    "coverPos": "30% center",
+    "cover": "assets/img/anatomy-study/06.jpg",
+    "coverPos": "58% center",
     "tools": "ZBrush",
     "description": [
       "Small project to get better at anatomy."

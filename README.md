@@ -12,7 +12,7 @@ Static site, no build step. Open `index.html` in a browser or deploy the folder 
 
 ## To do
 - Add a photo: put it in `assets/img/` and set `photoUrl` in `config.js` (initials are shown until then).
-- Mountain has no beauty still on ArtStation (only the video), so its cover is the references board: replace it with a final render.
+- Mountain has no beauty still on ArtStation (only the video): its cover is a crop of the Solaris viewport (`assets/img/mountain/cover.jpg`). Replace it with a final render.
 - Project texts are the ArtStation descriptions: shorten or rewrite them for the site.
 - The contact form opens the visitor's mail app; for real sending, connect a form service (Formspree, Netlify Forms…) or a backend.
 - Each project can be linked directly with `#project-id`, e.g. `index.html#elf`.

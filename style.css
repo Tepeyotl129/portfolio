@@ -83,7 +83,7 @@ button.reel-play:hover span { background: var(--text); color: var(--bg); }
 /* ── Projects ── */
 .posters-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
 .poster-card { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; color: inherit; font: inherit; }
-.poster-img-wrap { position: relative; aspect-ratio: 2/3; overflow: hidden; background: var(--surface); }
+.poster-img-wrap { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--surface); }
 .poster-img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease), filter .6s; filter: saturate(.9); }
 .poster-hover { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 20px; background: linear-gradient(0deg, rgba(12,13,16,.75), transparent 55%); opacity: 0; transition: opacity .45s; }
 .poster-hover span { font-size: 13px; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
@@ -181,7 +181,6 @@ a.contact-item-value:hover { color: var(--accent); }
 }
 @media (max-width: 600px) {
   .posters-grid { grid-template-columns: 1fr; }
-  .poster-img-wrap { aspect-ratio: 4/5; }
   .credits li { grid-template-columns: 1fr; gap: 0; }
   .modal-panel { width: 100vw; height: 100%; border: 0; }
   .hero-inner { flex-direction: column; align-items: flex-start; }
