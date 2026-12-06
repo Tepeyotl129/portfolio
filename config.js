@@ -802,8 +802,8 @@ window.PortfolioProjects = [
     "summary": [
       "Product modeling and rendering of Nexi SmartPOS payment terminals (SmartPOS Cordless N950K and SmartPOS Mini N750), with 360° turntables, used across Nexi's product pages and communication."
     ],
-    "cover": "assets/img/nexi-smartpos/01.webp",
-    "coverPos": "62% center",
+    "cover": "assets/img/nexi-smartpos/02.webp",
+    "coverPos": "center 40%",
     "turnLabel": "360° turntables",
     "turntables": [
       {
@@ -817,13 +817,8 @@ window.PortfolioProjects = [
     ],
     "images": [
       {
-        "src": "assets/img/nexi-smartpos/01.webp",
-        "caption": "",
-        "kind": "render"
-      },
-      {
         "src": "assets/img/nexi-smartpos/02.webp",
-        "caption": "",
+        "caption": "SmartPOS Cordless (N950K)",
         "kind": "render"
       },
       {
@@ -834,6 +829,11 @@ window.PortfolioProjects = [
       {
         "src": "assets/img/nexi-smartpos/04.webp",
         "caption": "SmartPOS Mini (N750)",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/nexi-smartpos/01.webp",
+        "caption": "SmartPOS Cordless (N950K)",
         "kind": "render"
       }
     ],
