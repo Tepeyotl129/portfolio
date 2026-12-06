@@ -130,7 +130,7 @@
       <div class="container about-grid">
         <div>
           <h2 class="section-title">About</h2>
-          <div class="photo-wrapper" id="photo"></div>
+          <figure class="photo-figure"><div class="photo-wrapper" id="photo"></div><figcaption class="photo-caption" id="photo-cap" hidden></figcaption></figure>
         </div>
         <div>
           <div class="about-statement" id="bio"></div>
@@ -186,7 +186,8 @@
     $('hero-tag').textContent = C.tagline;
     $('hero-avail').textContent = C.availability;
     $('bio').innerHTML = C.bio.map(p => `<p>${p}</p>`).join('');
-    $('photo').innerHTML = C.photoUrl ? `<img src="${esc(C.photoUrl)}" alt="${esc(C.name)}" loading="lazy">` : `<span class="photo-initials">AB</span>`;
+    $('photo').innerHTML = C.photoUrl ? `<img src="${esc(C.photoUrl)}" alt="${esc(C.name)} harvesting olives" loading="lazy">` : `<span class="photo-initials">AB</span>`;
+    if (C.photoUrl && C.photoCaption) { $('photo-cap').textContent = C.photoCaption; $('photo-cap').hidden = false; }
     $('software').innerHTML = C.software.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
     $('credits').innerHTML = C.credits.map(r => `<li>${r.map(x => `<span>${esc(x)}</span>`).join('')}</li>`).join('');
     $('cv-link').href = C.cvUrl;

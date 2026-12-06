@@ -13,7 +13,8 @@ window.SiteConfig = {
   vimeoId: '911814359',
   vimeoUrl: 'https://vimeo.com/911814359',
   cvUrl: 'assets/Andrea_Bellini_CV.pdf',
-  photoUrl: '', /* e.g. assets/img/about/andrea.webp: leave empty to show initials */
+  photoUrl: 'assets/img/about/andrea.webp',
+  photoCaption: 'Actually, my real dream job.',
   bio: [
     'Asset artist specialised in high-end hard surface and organic modeling, with lookdev for real-time (Unreal Engine) and offline rendering (Houdini Solaris / Karma, Arnold).',
     '8+ years across VFX, games and product: hero vehicles for <em>Gran Turismo</em>, assets for Netflix and Apple TV+ productions, and vehicles for a AAA Unreal Engine game.'
