@@ -118,7 +118,12 @@ a { color: inherit; }
 .film-title { font-size: clamp(20px, 1.7vw, 24px); font-weight: 300; line-height: 1.15; margin-top: 2px; }
 .film-role { font-size: 14px; color: var(--accent); margin-top: auto; padding-top: 14px; }
 .film-studio { font-size: 13px; color: var(--muted); }
-.film-reel { font-size: 13px; color: var(--warm); text-decoration: none; margin-top: 6px; }
+.film.is-link { cursor: pointer; }
+.film.is-link:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+.film-more { font-size: 13px; color: var(--warm); margin-top: 8px; opacity: .85; transition: opacity .3s, transform .3s; }
+.film.is-link:hover .film-more { opacity: 1; transform: translateX(3px); }
+.reel-jump { color: var(--warm); text-decoration: none; font-size: 15px; }
+.reel-jump:hover { text-decoration: underline; }
 @media (max-width: 1000px) { .film-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .film { min-height: 0; padding: 18px 16px; } .film-title { font-size: 19px; } }
 .beyond-section { border-top: 1px solid var(--line); }

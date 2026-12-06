@@ -207,7 +207,7 @@
 
     /* Projects: visible ones in order; featured = main grid, rest = More work */
     const P = window.PortfolioProjects.filter(p => !p.hidden).sort((a, b) => a.order - b.order);
-    const main = P.filter(p => !p.section), beyond = P.filter(p => p.section === 'beyond');
+    const main = P.filter(p => !p.section || p.showInWork), beyond = P.filter(p => p.section === 'beyond');
     const featured = main.filter(p => p.featured), more = main.filter(p => !p.featured);
     const meta = p => [p.category, p.year].filter(Boolean).join(' · ');
 
@@ -220,13 +220,13 @@
     if (C.photoUrl && C.photoCaption) { $('photo-cap').textContent = C.photoCaption; $('photo-cap').hidden = false; }
     $('software').innerHTML = C.software.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
     $('film-grid').innerHTML = (C.productions || []).map(f => `
-      <li class="film${f.still ? ' has-still' : ''}">
+      <li class="film${f.still ? ' has-still' : ''}${f.project ? ' is-link' : ''}"${f.project ? ` data-id="${esc(f.project)}" tabindex="0" role="button" aria-label="${esc(f.title)} — view breakdown"` : ''}>
         ${f.still ? `<img src="${esc(f.still)}" alt="${esc(f.title)}" loading="lazy">` : ''}
         <span class="film-meta">${esc(f.network)} · ${esc(f.year)}</span>
         <span class="film-title">${esc(f.title)}</span>
         <span class="film-role">${esc(f.role)}</span>
         <span class="film-studio">${esc(f.studio)}</span>
-        ${f.reelAt != null ? `<a class="film-reel" href="#reel" data-reel-at="${esc(f.reelAt)}">▶ See it in the reel</a>` : ''}
+        ${f.project ? `<span class="film-more">View breakdown →</span>` : ''}
       </li>`).join('');
     $('film-imdb').href = C.imdb || '#'; $('film-imdb').hidden = !C.imdb;
     $('cv-link').href = C.cvUrl;
@@ -242,8 +242,14 @@
     $('phone-btn').addEventListener('click', () => { $('phone-btn').hidden = true; $('c-phone').hidden = false; });
 
     /* Work grid: the first card(s) go large so rows always close evenly */
-    const n = featured.length, big = n % 3 === 1 ? 1 : n % 3 === 2 ? 2 : 0;
-    $('grid').innerHTML = featured.map((p, i) => `
+    const wide = featured.filter(p => p.wide), rest = featured.filter(p => !p.wide);
+    const n = rest.length, big = n % 3 === 1 ? 1 : n % 3 === 2 ? 2 : 0;
+    const wideCard = p => `
+      <button class="card card-full" type="button" data-id="${esc(p.id)}">
+        <span class="card-img"><img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="eager" style="object-position:${esc(p.coverPos)}"><span class="card-cta">View breakdown</span></span>
+        <span class="card-cap"><span class="card-title">${esc(p.title)}</span><span class="card-sub">${esc(meta(p))}${p.studio ? ' · ' + esc(p.studio) : ''}</span></span>
+      </button>`;
+    $('grid').innerHTML = wide.map(wideCard).join('') + rest.map((p, i) => `
       <button class="card ${i < big ? (big === 1 ? 'card-full' : 'card-half') : ''}" type="button" data-id="${esc(p.id)}">
         <span class="card-img"><img src="${esc(i < big ? p.cover : small(p.cover))}" alt="${esc(p.title)}" loading="${i < 3 ? 'eager' : 'lazy'}" style="object-position:${esc(p.coverPos)}"><span class="card-cta">View project</span></span>
         <span class="card-cap"><span class="card-title">${esc(p.title)}</span><span class="card-sub">${esc(meta(p))}</span></span>
@@ -276,7 +282,7 @@
         : hero ? `<img src="${esc(hero.src)}" alt="${esc(hero.caption || p.title)}">` : '';
       $('p-cat').textContent = [p.category, p.year].filter(Boolean).join(' — ');
       $('p-title').textContent = p.title;
-      $('p-summary').innerHTML = p.summary.map(t => `<p>${esc(t)}</p>`).join('');
+      $('p-summary').innerHTML = p.summary.map(t => `<p>${esc(t)}</p>`).join('') + (p.reelAt != null ? `<p><a class="reel-jump" href="#reel" data-reel-at="${esc(p.reelAt)}">▶&thinsp; See it in the reel (${Math.floor(p.reelAt / 60)}:${String(p.reelAt % 60).padStart(2, '0')})</a></p>` : '');
       $('p-facts').innerHTML = fact('Role', p.role) + fact('Software', p.software) + fact('Year', p.year) + fact(p.section ? 'Client' : 'Studio / client', p.studio) + fact('Concept', p.concept);
       const tt = p.turntables || [];
       $('p-turntables').hidden = !tt.length; $('p-turn-label').textContent = p.turnLabel || (p.section ? 'Video' : 'Turntable');
@@ -322,12 +328,21 @@
     const fromHash = () => { const id = location.hash.slice(1); if (P.some(p => p.id === id)) openProject(id, false); else if (!view.hidden && id !== '') closeProject(); };
     window.addEventListener('hashchange', fromHash); fromHash();
 
-    /* Reel: the Vimeo player loads only on play */
-    $('reel-play').addEventListener('click', () => {
-      if (framed) { window.open(C.vimeoUrl, '_blank', 'noopener'); return; }
+    /* Reel: the Vimeo player loads only on play; at = start time in seconds */
+    function playReel(at = 0) {
+      if (framed) { window.open(C.vimeoUrl + (at ? `#t=${at}s` : ''), '_blank', 'noopener'); return; }
       const f = document.createElement('iframe');
-      f.src = vimeoSrc(C.vimeoId); f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Andrea Bellini — Demo Reel';
+      f.src = vimeoSrc(C.vimeoId) + (at ? `#t=${at}s` : ''); f.allow = 'autoplay; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.title = 'Andrea Bellini — Demo Reel';
       $('reel-home').replaceChildren(f);
+    }
+    $('reel-play').addEventListener('click', () => playReel(0));
+    document.addEventListener('click', e => {
+      const j = e.target.closest('[data-reel-at]'); if (!j) return;
+      e.preventDefault(); closeProject(); playReel(+j.dataset.reelAt);
+      $('reel').scrollIntoView({ behavior: 'smooth' });
+    });
+    document.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.film.is-link')) { e.preventDefault(); e.target.click(); }
     });
 
     /* Header, mobile menu, scroll hint */

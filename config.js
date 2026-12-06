@@ -24,14 +24,14 @@ window.SiteConfig = {
     ['Texturing', 'Substance Painter · TexturingXYZ'],
     ['Lookdev & rendering', 'Houdini Solaris / Karma · Arnold · Unreal Engine']
   ],
-  /* Film & series: shown right under the hero. still = optional frame (assets/img/film/...), reelAt = optional reel timecode in seconds */
+  /* Film & series: shown right under the hero. still = optional frame (assets/img/film/...), reelAt = optional reel timecode in seconds, project = id of its breakdown page */
   productions: [
-    { title: 'Gran Turismo', network: 'Sony Pictures', year: 2023, studio: 'UPP', role: 'Hero vehicle assets — modeling, texturing, lookdev', still: 'assets/img/film/gran-turismo.webp', reelAt: null },
+    { title: 'Gran Turismo', network: 'Sony Pictures', year: 2023, studio: 'UPP', role: 'Hero vehicle assets — modeling, texturing, lookdev', still: 'assets/img/film/gran-turismo.webp', reelAt: 16, project: 'gran-turismo' },
     { title: 'Conclave', network: 'Focus Features', year: 2024, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: 'assets/img/film/conclave.webp', reelAt: null },
     { title: 'Extraction 2', network: 'Netflix', year: 2023, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: 'assets/img/film/extraction-2.webp', reelAt: null },
-    { title: 'Carry-On', network: 'Netflix', year: 2024, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: 'assets/img/film/carry-on.webp', reelAt: null },
-    { title: 'Five Days at Memorial', network: 'Apple TV+', year: 2022, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: 'assets/img/film/five-days-at-memorial.webp', reelAt: null },
-    { title: 'The Rig · Season 2', network: 'Prime Video', year: 2025, studio: 'Alps Studios', role: 'Assets, lighting support', still: '', reelAt: null },
+    { title: 'Carry-On', network: 'Netflix', year: 2024, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: 'assets/img/film/carry-on.webp', reelAt: 92, project: 'carry-on' },
+    { title: 'Five Days at Memorial', network: 'Apple TV+', year: 2022, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: 'assets/img/film/five-days-at-memorial.webp', reelAt: 48, project: 'five-days-at-memorial' },
+    { title: 'The Rig · Season 2', network: 'Prime Video', year: 2025, studio: 'Alps Studios', role: 'Assets, lighting support', still: 'assets/img/the-rig-s2/01-sm.webp', reelAt: 80, project: 'the-rig-s2' },
     { title: 'Those About to Die', network: 'Peacock', year: 2024, studio: 'Alps Studios', role: 'Title sequence assets', still: '', reelAt: null },
     { title: 'Woodwalkers', network: 'Feature film', year: 2024, studio: 'Alps Studios', role: 'Assets', still: '', reelAt: null }
   ],
@@ -57,6 +57,8 @@ window.SiteConfig = {
    concept    concept artist or source, if any
    turntables Vimeo ids: [{ vimeo: '123456789', label: 'Neutral light' }]
               or Google Drive files shared by link: [{ drive: 'FILE_ID', label: '...' }]
+   section    'film' = production breakdown page, opened from the Film & series cards
+              (showInWork: true also lists it in Selected work)
    section    'beyond' = Beyond film & games section (work for other industries)
    link       external case-study page, linkLabel = its button text
    heroVideo  short silent loop shown at the top of the project page (heroPoster = its first frame)
@@ -916,6 +918,224 @@ window.PortfolioProjects = [
         "kind": "render"
       }
     ],
+    "link": "",
+    "linkLabel": ""
+  },
+  {
+    "id": "gran-turismo",
+    "title": "Gran Turismo",
+    "order": 3.5,
+    "section": "film",
+    "featured": true,
+    "hidden": false,
+    "category": "Film · Hard surface",
+    "year": 2023,
+    "role": "Asset artist — hero vehicle refinement (tyres, brakes, back bumper), blue car, helicopter, podium and background buildings: modeling, UVs, texture, lookdev",
+    "software": "",
+    "concept": "",
+    "studio": "UPP for Sony Pictures",
+    "summary": [
+      "Hero vehicle and environment assets for Neill Blomkamp's Gran Turismo at UPP, Prague.",
+      "Final frames and wireframe or clay breakdowns from my reel. Each caption states my part of the shot."
+    ],
+    "cover": "assets/img/gran-turismo/01.webp",
+    "coverPos": "center",
+    "turntables": [],
+    "images": [
+      {
+        "src": "assets/img/gran-turismo/01.webp",
+        "caption": "Hero GT-R — final shot",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/gran-turismo/02.webp",
+        "caption": "Hero GT-R — tyres, brakes and back bumper refinement, wireframe",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/gran-turismo/03.webp",
+        "caption": "Sim-rig car — final",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/gran-turismo/04.webp",
+        "caption": "Sim-rig car — wireframe",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/gran-turismo/05.webp",
+        "caption": "Helicopter — model & UVs",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/gran-turismo/06.webp",
+        "caption": "Blue car — model & UVs",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/gran-turismo/07.webp",
+        "caption": "Podium and background buildings — final",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/gran-turismo/08.webp",
+        "caption": "Podium and background buildings — model, texture, lookdev",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/gran-turismo/09.webp",
+        "caption": "Race-day environment — final",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/gran-turismo/10.webp",
+        "caption": "Race-day environment — clay",
+        "kind": "breakdown"
+      }
+    ],
+    "reelAt": 16,
+    "link": "",
+    "linkLabel": "",
+    "showInWork": true,
+    "wide": true
+  },
+  {
+    "id": "five-days-at-memorial",
+    "title": "Five Days at Memorial",
+    "order": 202,
+    "section": "film",
+    "featured": false,
+    "hidden": false,
+    "category": "Limited series · Hard surface",
+    "year": 2022,
+    "role": "Asset artist — main hospital building and surrounding houses: modeling and UVs",
+    "software": "",
+    "concept": "",
+    "studio": "UPP for Apple TV+",
+    "summary": [
+      "Memorial Medical Center and the flooded New Orleans neighbourhood around it, built for the full-CG aerial shots of the series at UPP, Prague."
+    ],
+    "cover": "assets/img/five-days-at-memorial/01.webp",
+    "coverPos": "center",
+    "turntables": [],
+    "images": [
+      {
+        "src": "assets/img/five-days-at-memorial/01.webp",
+        "caption": "Main building and houses — final",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/five-days-at-memorial/02.webp",
+        "caption": "Main building and houses — clay",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/five-days-at-memorial/03.webp",
+        "caption": "Flooded neighbourhood — final",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/five-days-at-memorial/04.webp",
+        "caption": "Flooded neighbourhood — clay",
+        "kind": "breakdown"
+      }
+    ],
+    "reelAt": 48,
+    "link": "",
+    "linkLabel": ""
+  },
+  {
+    "id": "the-rig-s2",
+    "title": "The Rig · Season 2",
+    "order": 203,
+    "section": "film",
+    "featured": false,
+    "hidden": false,
+    "category": "Series · Hard surface & environment",
+    "year": 2025,
+    "role": "3D generalist — rig interior: model, texture, lookdev and lighting (everything except the ice FX); ice environment sculpting",
+    "software": "",
+    "concept": "",
+    "studio": "Alps Studios for Prime Video",
+    "summary": [
+      "Ice environment and the interior of the rig for Season 2 of The Rig, at Alps Studios, Turin."
+    ],
+    "cover": "assets/img/the-rig-s2/01.webp",
+    "coverPos": "center",
+    "turntables": [],
+    "images": [
+      {
+        "src": "assets/img/the-rig-s2/01.webp",
+        "caption": "Rig interior — model, texture, lookdev, lighting (everything except ice FX)",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/the-rig-s2/02.webp",
+        "caption": "Rig interior — clay with ice",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/the-rig-s2/03.webp",
+        "caption": "Ice environment — sculpting",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/the-rig-s2/04.webp",
+        "caption": "Ice environment — shot",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/the-rig-s2/05.webp",
+        "caption": "Rig on the ice — top view",
+        "kind": "breakdown"
+      }
+    ],
+    "reelAt": 80,
+    "link": "",
+    "linkLabel": ""
+  },
+  {
+    "id": "carry-on",
+    "title": "Carry-On",
+    "order": 204,
+    "section": "film",
+    "featured": false,
+    "hidden": false,
+    "category": "Feature film · Hard surface",
+    "year": 2024,
+    "role": "Asset artist — airport baggage train, carts and part of the airport environment: model and texture",
+    "software": "",
+    "concept": "",
+    "studio": "UPP for Netflix",
+    "summary": [
+      "Airport apron assets for the Netflix thriller Carry-On at UPP, Prague: the baggage train, carts and part of the surrounding airport environment."
+    ],
+    "cover": "assets/img/carry-on/01.webp",
+    "coverPos": "center",
+    "turntables": [],
+    "images": [
+      {
+        "src": "assets/img/carry-on/01.webp",
+        "caption": "Airport apron — train, cart and environment, final",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/carry-on/02.webp",
+        "caption": "Train and cart — clay",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/carry-on/03.webp",
+        "caption": "Asset breakdown — plane, train, carts, vehicles",
+        "kind": "breakdown"
+      },
+      {
+        "src": "assets/img/carry-on/04.webp",
+        "caption": "Airport environment — clay",
+        "kind": "breakdown"
+      }
+    ],
+    "reelAt": 92,
     "link": "",
     "linkLabel": ""
   }
