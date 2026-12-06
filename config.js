@@ -811,11 +811,6 @@ window.PortfolioProjects = [
         "src": "assets/img/nexi-smartpos/02.webp",
         "caption": "",
         "kind": "render"
-      },
-      {
-        "src": "assets/img/nexi-smartpos/03.webp",
-        "caption": "",
-        "kind": "render"
       }
     ],
     "link": "https://www.nexi.it/it/pos/smartpos-cordless",
