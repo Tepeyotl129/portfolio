@@ -71,6 +71,7 @@
       <nav class="container p-nav" aria-label="Projects">
         <button class="btn" id="p-prev" type="button">← Previous</button>
         <a class="btn" id="p-as" href="#" target="_blank" rel="noopener">ArtStation ↗</a>
+        <a class="btn" id="p-as2" href="#" target="_blank" rel="noopener" hidden></a>
         <button class="btn" id="p-next" type="button">Next →</button>
       </nav>
     </div>
@@ -265,6 +266,7 @@
       $('p-breakdown').innerHTML = breakdown.map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.caption || p.title + ' breakdown')}" loading="lazy">${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('');
       const ext = p.link || p.artstation;
       $('p-as').hidden = !ext; $('p-as').href = ext || '#'; $('p-as').textContent = (p.link ? (p.linkLabel || 'Case study') : 'ArtStation') + ' ↗';
+      $('p-as2').hidden = !p.link2; $('p-as2').href = p.link2 || '#'; $('p-as2').textContent = (p.link2Label || 'More') + ' ↗';
       if (view.hidden) { lastFocus = document.activeElement; view.hidden = false; document.body.style.overflow = 'hidden'; requestAnimationFrame(() => view.classList.add('open')); }
       $('p-scroll').scrollTop = 0; $('p-back').focus();
       if (push) history.replaceState(null, '', '#' + p.id);

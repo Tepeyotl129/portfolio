@@ -800,7 +800,7 @@ window.PortfolioProjects = [
     "concept": "",
     "studio": "Nexi",
     "summary": [
-      "Product modeling and rendering of Nexi SmartPOS payment terminals (SmartPOS Cordless N950K and N750), with 360° turntables, used across Nexi's product pages and communication."
+      "Product modeling and rendering of Nexi SmartPOS payment terminals (SmartPOS Cordless N950K and SmartPOS Mini N750), with 360° turntables, used across Nexi's product pages and communication."
     ],
     "cover": "assets/img/nexi-smartpos/01.webp",
     "coverPos": "62% center",
@@ -808,11 +808,11 @@ window.PortfolioProjects = [
     "turntables": [
       {
         "drive": "1JbRPeF4grCQJtgxpErHF5n3BV2AtSoCi",
-        "label": "360° — SmartPOS N950K"
+        "label": "360° — SmartPOS Cordless N950K"
       },
       {
         "drive": "17pGZKZOVokor_13pvk2fB8_WpDp5Pq8D",
-        "label": "360° — N750"
+        "label": "360° — SmartPOS Mini N750"
       }
     ],
     "images": [
@@ -825,9 +825,21 @@ window.PortfolioProjects = [
         "src": "assets/img/nexi-smartpos/02.webp",
         "caption": "",
         "kind": "render"
+      },
+      {
+        "src": "assets/img/nexi-smartpos/03.webp",
+        "caption": "SmartPOS Mini (N750)",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/nexi-smartpos/04.webp",
+        "caption": "SmartPOS Mini (N750)",
+        "kind": "render"
       }
     ],
     "link": "https://www.nexi.it/it/pos/smartpos-cordless",
-    "linkLabel": "Product page on Nexi"
+    "link2": "https://www.nexi.it/it/pos/smartpos-mini",
+    "link2Label": "SmartPOS Mini on Nexi",
+    "linkLabel": "SmartPOS Cordless on Nexi"
   }
 ];
