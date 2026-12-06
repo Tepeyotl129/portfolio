@@ -50,6 +50,7 @@ a { color: inherit; }
 .hero { position: relative; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; display: flex; align-items: flex-end; }
 .hero-media, .hero-media img, .hero-media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .hero-media img { object-fit: cover; object-position: 70% 30%; }
+@media (max-aspect-ratio: 1/1) { .hero-media img { object-position: 22% 30%; } }
 .hero-media iframe { width: max(100vw, 177.78vh); height: max(100vh, 56.25vw); inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; transition: opacity 1.2s; }
 .hero-media iframe.ready { opacity: 1; }
 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,13,16,.55) 0%, rgba(12,13,16,0) 30%, rgba(12,13,16,.15) 55%, rgba(12,13,16,.92) 100%); pointer-events: none; }
