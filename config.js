@@ -45,6 +45,8 @@ window.SiteConfig = {
    studio     client / studio for production work ('' for personal)
    concept    concept artist or source, if any
    turntables Vimeo ids: [{ vimeo: '123456789', label: 'Neutral light' }]
+   section    'beyond' = Beyond film & games section (work for other industries)
+   link       external case-study page, linkLabel = its button text
    images     kind 'render' = shown large, 'breakdown' = wireframe/UV/maps grid
    Production work under NDA: add it here with studio + role, and only
    images you are allowed to show.
@@ -613,5 +615,210 @@ window.PortfolioProjects = [
       }
     ],
     "artstation": "https://www.artstation.com/artwork/e0bwWP"
+  },
+  {
+    "id": "oakley-san-babila",
+    "title": "Oakley — San Babila Flagship Store",
+    "order": 101,
+    "section": "beyond",
+    "featured": false,
+    "hidden": false,
+    "category": "Retail experience",
+    "year": 2026,
+    "role": "3D artist — wireframe eyewear assets for the interactive Museum, part of the environment modeling for the Unreal Engine bike ride",
+    "software": "Unreal Engine",
+    "concept": "",
+    "studio": "MONOGRID for Oakley / EssilorLuxottica",
+    "summary": [
+      "Permanent interactive installations for Oakley's flagship store in Milan. I built the wireframe eyewear assets shown as holograms in the Museum cases, and modeled part of the environment for the immersive bike ride, where a real bike drives a virtual course in Unreal Engine."
+    ],
+    "cover": "assets/img/oakley-san-babila/01.webp",
+    "coverPos": "center",
+    "turntables": [
+      {
+        "vimeo": "1095524197",
+        "label": "Case film — MONOGRID"
+      },
+      {
+        "vimeo": "1084904873",
+        "label": "Museum — wireframe eyewear holograms"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/img/oakley-san-babila/01.webp",
+        "caption": "Immersive bike ride — Unreal Engine environment",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/oakley-san-babila/02.webp",
+        "caption": "Museum — wireframe eyewear holograms",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/oakley-san-babila/03.webp",
+        "caption": "Museum case in store",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/oakley-san-babila/04.webp",
+        "caption": "",
+        "kind": "render"
+      }
+    ],
+    "link": "https://monogrid.com/en/project/oakley-flagship-store-milano/",
+    "linkLabel": "Case study on MONOGRID"
+  },
+  {
+    "id": "acorns",
+    "title": "Acorns — Compounding Vending Machine",
+    "order": 102,
+    "section": "beyond",
+    "featured": false,
+    "hidden": false,
+    "category": "AR / installation",
+    "year": 2026,
+    "role": "3D artist — modeling and real-time optimisation of the AR tree",
+    "software": "",
+    "concept": "",
+    "studio": "MONOGRID for Acorns",
+    "summary": [
+      "An interactive installation in Chicago that turns compound investing into a physical experience: insert money, wait, watch it grow. I modeled and optimised the oak tree that grows in the AR layer of the experience."
+    ],
+    "cover": "assets/img/acorns/01.webp",
+    "coverPos": "center",
+    "turntables": [
+      {
+        "vimeo": "1231220746",
+        "label": "Case film — MONOGRID"
+      }
+    ],
+    "images": [
+      {
+        "src": "assets/img/acorns/01.webp",
+        "caption": "The installation in Chicago",
+        "kind": "render"
+      }
+    ],
+    "link": "https://monogrid.com/en/project/acorns-compounding-vending-machine/",
+    "linkLabel": "Case study on MONOGRID"
+  },
+  {
+    "id": "villa-gelendzhik",
+    "title": "Private Villa — Gelendzhik",
+    "order": 103,
+    "section": "beyond",
+    "featured": false,
+    "hidden": false,
+    "category": "Archviz",
+    "year": 2026,
+    "role": "Archviz artist — every aspect: modeling, set dressing, landscaping, lighting, rendering",
+    "software": "",
+    "concept": "",
+    "studio": "Pasquale Mariani Architetto",
+    "summary": [
+      "Exterior and garden visualisation of a private villa in the Krasnodar region, for the architect Pasquale Mariani. I handled the whole project, from modeling to final images."
+    ],
+    "cover": "assets/img/villa-gelendzhik/01.webp",
+    "coverPos": "center",
+    "turntables": [],
+    "images": [
+      {
+        "src": "assets/img/villa-gelendzhik/01.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/villa-gelendzhik/02.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/villa-gelendzhik/03.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/villa-gelendzhik/04.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/villa-gelendzhik/05.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/villa-gelendzhik/06.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/villa-gelendzhik/07.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/villa-gelendzhik/08.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/villa-gelendzhik/09.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/villa-gelendzhik/10.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/villa-gelendzhik/11.webp",
+        "caption": "",
+        "kind": "render"
+      }
+    ],
+    "link": "",
+    "linkLabel": ""
+  },
+  {
+    "id": "nexi-smartpos",
+    "title": "Nexi — SmartPOS Cordless",
+    "order": 104,
+    "section": "beyond",
+    "featured": false,
+    "hidden": false,
+    "category": "Product",
+    "year": "",
+    "role": "3D artist — product modeling and rendering",
+    "software": "",
+    "concept": "",
+    "studio": "Nexi",
+    "summary": [
+      "Product modeling and rendering of the SmartPOS Cordless payment terminal, used across Nexi's product page and communication."
+    ],
+    "cover": "assets/img/nexi-smartpos/01.webp",
+    "coverPos": "62% center",
+    "turntables": [],
+    "images": [
+      {
+        "src": "assets/img/nexi-smartpos/01.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/nexi-smartpos/02.webp",
+        "caption": "",
+        "kind": "render"
+      },
+      {
+        "src": "assets/img/nexi-smartpos/03.webp",
+        "caption": "",
+        "kind": "render"
+      }
+    ],
+    "link": "https://www.nexi.it/it/pos/smartpos-cordless",
+    "linkLabel": "Product page on Nexi"
   }
 ];

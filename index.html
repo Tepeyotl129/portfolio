@@ -25,6 +25,7 @@
     <nav class="nav-links" aria-label="Main">
       <a href="#reel" class="nav-link">Reel</a>
       <a href="#work" class="nav-link">Work</a>
+      <a href="#beyond" class="nav-link">Beyond</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#contact" class="nav-link">Contact</a>
     </nav>
@@ -35,6 +36,7 @@
     <a href="#hero" class="mobile-link" data-close>Home</a>
     <a href="#reel" class="mobile-link" data-close>Reel</a>
     <a href="#work" class="mobile-link" data-close>Work</a>
+    <a href="#beyond" class="mobile-link" data-close>Beyond film &amp; games</a>
     <a href="#about" class="mobile-link" data-close>About</a>
     <a href="#contact" class="mobile-link" data-close>Contact</a>
   </div>
@@ -58,7 +60,7 @@
         <dl class="p-facts" id="p-facts"></dl>
       </div>
       <section class="container p-block" id="p-turntables" hidden>
-        <h3 class="p-label">Turntable</h3>
+        <h3 class="p-label" id="p-turn-label">Turntable</h3>
         <div class="p-turn-grid" id="p-turn-grid"></div>
       </section>
       <section class="p-renders" id="p-renders"></section>
@@ -125,6 +127,17 @@
       </div>
     </section>
 
+    <!-- ══ BEYOND FILM & GAMES ══ -->
+    <section class="section-pad beyond-section" id="beyond" hidden>
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Beyond film &amp; games</h2>
+        </div>
+        <p class="section-lede">Retail installations, AR, architecture and product, for brands and studios outside VFX and games.</p>
+        <div class="beyond-grid" id="beyond-grid"></div>
+      </div>
+    </section>
+
     <!-- ══ ABOUT ══ -->
     <section class="about-section section-pad" id="about">
       <div class="container about-grid">
@@ -179,7 +192,9 @@
 
     /* Projects: visible ones in order; featured = main grid, rest = More work */
     const P = window.PortfolioProjects.filter(p => !p.hidden).sort((a, b) => a.order - b.order);
-    const featured = P.filter(p => p.featured), more = P.filter(p => !p.featured);
+    const main = P.filter(p => !p.section), beyond = P.filter(p => p.section === 'beyond');
+    const featured = main.filter(p => p.featured), more = main.filter(p => !p.featured);
+    const meta = p => [p.category, p.year].filter(Boolean).join(' · ');
 
     /* Identity, about, contact */
     $('hero-role').textContent = C.role;
@@ -207,14 +222,20 @@
     $('grid').innerHTML = featured.map((p, i) => `
       <button class="card ${i < big ? (big === 1 ? 'card-full' : 'card-half') : ''}" type="button" data-id="${esc(p.id)}">
         <span class="card-img"><img src="${esc(i < big ? p.cover : small(p.cover))}" alt="${esc(p.title)}" loading="${i < 3 ? 'eager' : 'lazy'}" style="object-position:${esc(p.coverPos)}"><span class="card-cta">View project</span></span>
-        <span class="card-cap"><span class="card-title">${esc(p.title)}</span><span class="card-sub">${esc(p.category)} · ${esc(p.year)}</span></span>
+        <span class="card-cap"><span class="card-title">${esc(p.title)}</span><span class="card-sub">${esc(meta(p))}</span></span>
       </button>`).join('');
     $('more').innerHTML = more.map(p => `
       <button class="mini" type="button" data-id="${esc(p.id)}">
         <span class="mini-img"><img src="${esc(small(p.cover))}" alt="${esc(p.title)}" loading="lazy" style="object-position:${esc(p.coverPos)}"></span>
-        <span class="mini-title">${esc(p.title)}</span><span class="mini-sub">${esc(p.category)} · ${esc(p.year)}</span>
+        <span class="mini-title">${esc(p.title)}</span><span class="mini-sub">${esc(meta(p))}</span>
       </button>`).join('');
     $('more-wrap').hidden = !more.length;
+    $('beyond-grid').innerHTML = beyond.map(p => `
+      <button class="card" type="button" data-id="${esc(p.id)}">
+        <span class="card-img"><img src="${esc(small(p.cover))}" alt="${esc(p.title)}" loading="lazy" style="object-position:${esc(p.coverPos)}"><span class="card-cta">View project</span></span>
+        <span class="card-cap"><span class="card-title">${esc(p.title)}</span><span class="card-sub">${esc(p.studio ? p.studio + ' · ' : '')}${esc(meta(p))}</span></span>
+      </button>`).join('');
+    $('beyond').hidden = !beyond.length;
 
     /* Project page */
     const view = $('project');
@@ -227,19 +248,20 @@
       const breakdown = p.images.filter(im => im.kind === 'breakdown');
       const hero = renders[0] || p.images[0];
       $('p-hero').innerHTML = hero ? `<img src="${esc(hero.src)}" alt="${esc(hero.caption || p.title)}">` : '';
-      $('p-cat').textContent = `${p.category} — ${p.year}`;
+      $('p-cat').textContent = [p.category, p.year].filter(Boolean).join(' — ');
       $('p-title').textContent = p.title;
       $('p-summary').innerHTML = p.summary.map(t => `<p>${esc(t)}</p>`).join('');
-      $('p-facts').innerHTML = fact('Role', p.role) + fact('Software', p.software) + fact('Year', p.year) + fact('Studio / client', p.studio) + fact('Concept', p.concept);
+      $('p-facts').innerHTML = fact('Role', p.role) + fact('Software', p.software) + fact('Year', p.year) + fact(p.section ? 'Client' : 'Studio / client', p.studio) + fact('Concept', p.concept);
       const tt = p.turntables || [];
-      $('p-turntables').hidden = !tt.length;
+      $('p-turntables').hidden = !tt.length; $('p-turn-label').textContent = p.section ? 'Video' : 'Turntable';
       $('p-turn-grid').innerHTML = tt.map(t => `
-        <figure class="turn"><div class="reel-frame"><button class="reel-play" type="button" data-vimeo="${esc(t.vimeo)}" aria-label="Play turntable"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>
+        <figure class="turn"><div class="reel-frame"><button class="reel-play" type="button" data-vimeo="${esc(t.vimeo)}" aria-label="Play video"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></button></div>
         <figcaption>${esc(t.label || 'Turntable')}</figcaption></figure>`).join('');
       $('p-renders').innerHTML = renders.slice(1).map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.caption || p.title)}" loading="lazy">${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('');
       $('p-breakdown-wrap').hidden = !breakdown.length;
       $('p-breakdown').innerHTML = breakdown.map(im => `<figure><img src="${esc(im.src)}" alt="${esc(im.caption || p.title + ' breakdown')}" loading="lazy">${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ''}</figure>`).join('');
-      $('p-as').hidden = !p.artstation; $('p-as').href = p.artstation || '#';
+      const ext = p.link || p.artstation;
+      $('p-as').hidden = !ext; $('p-as').href = ext || '#'; $('p-as').textContent = (p.link ? (p.linkLabel || 'Case study') : 'ArtStation') + ' ↗';
       if (view.hidden) { lastFocus = document.activeElement; view.hidden = false; document.body.style.overflow = 'hidden'; requestAnimationFrame(() => view.classList.add('open')); }
       $('p-scroll').scrollTop = 0; $('p-back').focus();
       if (push) history.replaceState(null, '', '#' + p.id);
