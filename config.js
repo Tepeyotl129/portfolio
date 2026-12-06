@@ -16,8 +16,9 @@ window.SiteConfig = {
   photoUrl: 'assets/img/about/andrea.webp',
   photoCaption: 'Actually, my real dream job.',
   bio: [
-    'I\'m an asset artist based in Turin, specialising in hard surface and organic assets for film, series, games and real-time. What I enjoy most is building assets that hold up close to camera: solid forms, believable surfaces and lookdev that works in any light.',
-    'I\'ve worked on vehicles for <em>Gran Turismo</em> and assets for Netflix and Apple TV+ productions at UPP and Alps Studios, as well as retail, AR, archviz and product projects for brands such as Oakley and Nexi. I like working closely with supervisors and other artists to get every asset right for its shot.'
+    'I\'m an asset artist based in Turin. Assets are the core of what I do: hard surface and organic, for film, series, games and real-time. But I love every side of 3D, and I\'ve been lucky enough to work across almost the whole pipeline, from modeling and texturing to lookdev, lighting, rendering and animation.',
+    'That range is what makes my assets better: I know what lookdev, lighting and the final shot will ask of a model, and I build with that in mind. I\'ve worked on vehicles for <em>Gran Turismo</em> and assets for Netflix and Apple TV+ productions at UPP and Alps Studios, as well as retail, AR, archviz and product projects for brands such as Oakley and Nexi.',
+    'I pick up new software and workflows quickly, and years of remote and freelance work have made me independent and well organised.'
   ],
   software: ['ZBrush', 'Maya', 'Blender', 'Substance Painter', 'TexturingXYZ', 'Houdini Solaris / Karma', 'Arnold', 'Unreal Engine'],
   /* Film & series: shown right under the hero. still = optional frame (assets/img/film/...), reelAt = optional reel timecode in seconds, project = id of its breakdown page */
