@@ -20,7 +20,7 @@ window.SiteConfig = {
     'That range is what makes my assets better: I know what lookdev, lighting and the final shot will ask of a model, and I build with that in mind. I\'ve worked on vehicles for <em>Gran Turismo</em> and assets for Netflix and Apple TV+ productions at UPP and Alps Studios, as well as retail, AR, archviz and product projects for brands such as Oakley and Nexi.',
     'I pick up new software and workflows quickly, and years of remote and freelance work have made me independent and well organised.'
   ],
-  software: ['Maya', 'ZBrush', 'Blender', 'Houdini (Solaris / USD)', 'Substance Painter', 'TexturingXYZ', 'Marvelous Designer', 'Arnold', 'Karma', 'Cycles', 'Unreal Engine', 'Nuke', 'ShotGrid'],
+  software: ['Maya', 'ZBrush', 'Blender', 'Houdini (Solaris / USD)', 'Substance Painter', 'Marvelous Designer', 'Arnold', 'Karma', 'Cycles', 'Unreal Engine', 'Nuke', 'ShotGrid'],
   /* Film & series: shown right under the hero. still = optional frame (assets/img/film/...), reelAt = optional reel timecode in seconds, project = id of its breakdown page */
   productions: [
     { title: 'Gran Turismo', network: 'Sony Pictures', year: 2023, studio: 'UPP', role: 'Hero GT-R refinement, helicopter, blue car, podium and background buildings', still: 'assets/img/film/gran-turismo.webp', reelAt: 16, project: 'gran-turismo' },
@@ -310,7 +310,7 @@ window.PortfolioProjects = [
     "category": "Organic",
     "year": 2022,
     "role": "Personal project — skin (TexturingXYZ), grooming (XGen)",
-    "software": "ZBrush · TexturingXYZ · Maya XGen · Arnold",
+    "software": "ZBrush · Maya XGen · Arnold",
     "concept": "",
     "studio": "",
     "summary": [
