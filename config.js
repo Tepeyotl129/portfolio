@@ -2,7 +2,7 @@
 window.SiteConfig = {
   name: 'Andrea Bellini',
   role: 'Asset Artist',
-  tagline: 'Hard surface & organic assets for film, series and real-time.',
+  tagline: 'Hard surface & organic for VFX and real-time.',
   availability: 'Available for remote work',
   location: 'Turin, Italy',
   email: 'andrea.bellinivfx@gmail.com',
@@ -21,6 +21,13 @@ window.SiteConfig = {
     'Self-taught in 3D after a degree in industrial design, I pick up new software and workflows quickly, and years of remote and freelance work have made me independent and well organised.'
   ],
   software: ['Maya', 'ZBrush', 'Blender', 'Houdini (Solaris / USD)', 'Substance Painter', 'Marvelous Designer', 'Arnold', 'Karma', 'Cycles', 'Unreal Engine', 'Nuke', 'ShotGrid'],
+  /* What I do: skills shown under Film & series */
+  skills: [
+    { title: 'Hard surface modeling', text: 'Vehicles, props and environments with clean topology and accurate shapes, from hero film cars to game-ready assets.' },
+    { title: 'Organic sculpting', text: 'Characters and creatures built on anatomy, with skin and surface detail that holds up in close-up.' },
+    { title: 'Texturing, lookdev & lighting', text: 'PBR texturing in Substance Painter and lookdev in Karma, Arnold and Unreal Engine, so every asset reads right in its shot.' },
+    { title: 'Real-time & product', text: 'Unreal Engine environments, AR-ready assets and product visualisation for brands, from model to final delivery.' }
+  ],
   /* Film & series: shown right under the hero. still = optional frame (assets/img/film/...), reelAt = optional reel timecode in seconds, project = id of its breakdown page */
   productions: [
     { title: 'Gran Turismo', network: 'Sony Pictures', year: 2023, studio: 'UPP', role: 'Hero GT-R refinement, helicopter, blue car, podium and background buildings', still: 'assets/img/film/gran-turismo.webp', reelAt: 16, project: 'gran-turismo' },

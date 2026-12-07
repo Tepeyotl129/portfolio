@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Andrea Bellini — Asset Artist · Hard Surface &amp; Organic for Film, Series and Real-time</title>
-  <meta name="description" content="Andrea Bellini, Asset Artist: hard surface and organic assets for film, series, real-time (Unreal Engine) and offline (Houdini Solaris / Karma, Arnold). Available for remote work.">
+  <title>Andrea Bellini — Asset Artist · Hard Surface &amp; Organic for VFX and Real-Time</title>
+  <meta name="description" content="Andrea Bellini, Asset Artist: hard surface and organic assets for VFX (film and series) and real-time (Unreal Engine) and offline (Houdini Solaris / Karma, Arnold). Available for remote work.">
   <meta name="keywords" content="Asset Artist, 3D Artist, Hard Surface, Organic, Cinematics, Asset Artist, Lookdev, Unreal Engine, Houdini, Karma">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Andrea Bellini — Asset Artist">
-  <meta property="og:description" content="Hard surface &amp; organic assets for film, series and real-time.">
+  <meta property="og:description" content="Asset Artist — Hard surface &amp; organic for VFX and real-time.">
   <meta property="og:image" content="https://portfolio.andrea-bellinivfx.workers.dev/assets/img/elf/01.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,7 @@
       <a href="#film" class="nav-link">Film</a>
       <a href="#reel" class="nav-link">Reel</a>
       <a href="#work" class="nav-link">Work</a>
+      <a href="#skills" class="nav-link">What I do</a>
       <a href="#beyond" class="nav-link">Beyond</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#contact" class="nav-link">Contact</a>
@@ -38,6 +39,7 @@
     <a href="#film" class="mobile-link" data-close>Film &amp; series</a>
     <a href="#reel" class="mobile-link" data-close>Reel</a>
     <a href="#work" class="mobile-link" data-close>Work</a>
+    <a href="#skills" class="mobile-link" data-close>What I do</a>
     <a href="#beyond" class="mobile-link" data-close>Beyond film &amp; games</a>
     <a href="#about" class="mobile-link" data-close>About</a>
     <a href="#contact" class="mobile-link" data-close>Contact</a>
@@ -86,7 +88,7 @@
       <div class="hero-inner">
         <div>
           <h1 class="hero-name"><span>Andrea Bellini</span> <em id="hero-role">Asset Artist</em></h1>
-          <p class="hero-tag" id="hero-tag">Hard surface &amp; organic assets for film, series and real-time.</p>
+          <p class="hero-tag" id="hero-tag">Hard surface &amp; organic for VFX and real-time.</p>
           <p class="avail" id="hero-avail">Available for remote work</p>
         </div>
         <div class="hero-actions">
@@ -140,6 +142,14 @@
           </div>
           <div class="more-grid" id="more" hidden></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ══ WHAT I DO ══ -->
+    <section class="section-pad skills-section" id="skills">
+      <div class="container">
+        <h2 class="section-title">What I do</h2>
+        <ol class="skill-list" id="skill-list"></ol>
       </div>
     </section>
 
@@ -220,6 +230,13 @@
     $('photo').innerHTML = C.photoUrl ? `<img src="${esc(C.photoUrl)}" alt="${esc(C.name)} harvesting olives" loading="lazy">` : `<span class="photo-initials">AB</span>`;
     if (C.photoUrl && C.photoCaption) { $('photo-cap').textContent = C.photoCaption; $('photo-cap').hidden = false; }
     $('software').innerHTML = C.software.map(s => `<li>${esc(s)}</li>`).join('');
+    $('skill-list').innerHTML = (C.skills || []).map((s, i) => `
+      <li class="skill">
+        <span class="skill-num">0${i + 1}</span>
+        <h3 class="skill-title">${esc(s.title)}</h3>
+        <p class="skill-text">${esc(s.text)}</p>
+      </li>`).join('');
+    $('skills').hidden = !(C.skills || []).length;
     $('film-grid').innerHTML = (C.productions || []).map(f => `
       <li class="film${f.still ? ' has-still' : ''}${f.project ? ' is-link' : ''}"${f.project ? ` data-id="${esc(f.project)}" tabindex="0" role="button" aria-label="${esc(f.title)} — see my shots"` : ''}>
         ${f.still ? `<img src="${esc(f.still)}" alt="${esc(f.title)}" loading="lazy">` : ''}
