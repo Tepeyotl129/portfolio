@@ -16,19 +16,19 @@ window.SiteConfig = {
   photoUrl: 'assets/img/about/andrea.webp',
   photoCaption: 'Actually, my real dream job.',
   bio: [
-    'I\'m an asset artist based in Turin. Assets are the core of what I do: hard surface and organic, for film, series, games and real-time. But I love every side of 3D, and I\'ve been lucky enough to work across almost the whole pipeline, from modeling and texturing to lookdev, lighting, rendering and animation.',
+    'I\'m an asset artist based in Turin. Assets are the core of what I do: hard surface and organic, for film, series, games and real-time. But I love every side of 3D, and I\'ve been lucky enough to work across almost the whole pipeline, from modeling and texturing to lookdev, lighting and rendering.',
     'That range is what makes my assets better: I know what lookdev, lighting and the final shot will ask of a model, and I build with that in mind. I\'ve worked on vehicles for <em>Gran Turismo</em> and assets for Netflix and Apple TV+ productions at UPP and Alps Studios, as well as retail, AR, archviz and product projects for brands such as Oakley and Nexi.',
     'I pick up new software and workflows quickly, and years of remote and freelance work have made me independent and well organised.'
   ],
-  software: ['ZBrush', 'Maya', 'Blender', 'Substance Painter', 'TexturingXYZ', 'Houdini Solaris / Karma', 'Arnold', 'Unreal Engine'],
+  software: ['Maya', 'ZBrush', 'Blender', 'Houdini (Solaris / USD)', 'Substance Painter', 'TexturingXYZ', 'Marvelous Designer', 'Arnold', 'Karma', 'Cycles', 'Unreal Engine', 'Nuke', 'ShotGrid'],
   /* Film & series: shown right under the hero. still = optional frame (assets/img/film/...), reelAt = optional reel timecode in seconds, project = id of its breakdown page */
   productions: [
-    { title: 'Gran Turismo', network: 'Sony Pictures', year: 2023, studio: 'UPP', role: 'Hero vehicle assets — modeling, texturing, lookdev', still: 'assets/img/film/gran-turismo.webp', reelAt: 16, project: 'gran-turismo' },
+    { title: 'Gran Turismo', network: 'Sony Pictures', year: 2023, studio: 'UPP', role: 'Hero GT-R refinement, helicopter, blue car, podium and background buildings', still: 'assets/img/film/gran-turismo.webp', reelAt: 16, project: 'gran-turismo' },
     { title: 'Conclave', network: 'Focus Features', year: 2024, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: 'assets/img/film/conclave.webp', reelAt: null },
     { title: 'Extraction 2', network: 'Netflix', year: 2023, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: 'assets/img/film/extraction-2.webp', reelAt: null },
-    { title: 'Carry-On', network: 'Netflix', year: 2024, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: 'assets/img/film/carry-on.webp', reelAt: 92, project: 'carry-on' },
-    { title: 'Five Days at Memorial', network: 'Apple TV+', year: 2022, studio: 'UPP', role: 'Assets — modeling, texturing, lookdev', still: 'assets/img/film/five-days-at-memorial.webp', reelAt: 48, project: 'five-days-at-memorial' },
-    { title: 'The Rig · Season 2', network: 'Prime Video', year: 2025, studio: 'Alps Studios', role: 'Assets, lighting support', still: 'assets/img/the-rig-s2/01-sm.webp', reelAt: 80, project: 'the-rig-s2' },
+    { title: 'Carry-On', network: 'Netflix', year: 2024, studio: 'UPP', role: 'Airport baggage train, carts and part of the airport environment', still: 'assets/img/film/carry-on.webp', reelAt: 92, project: 'carry-on' },
+    { title: 'Five Days at Memorial', network: 'Apple TV+', year: 2022, studio: 'UPP', role: 'Hospital building and surrounding houses for full-CG aerials', still: 'assets/img/film/five-days-at-memorial.webp', reelAt: 48, project: 'five-days-at-memorial' },
+    { title: 'The Rig · Season 2', network: 'Prime Video', year: 2025, studio: 'Alps Studios', role: 'Rig interior (model, texture, lookdev, lighting), ice environment', still: 'assets/img/the-rig-s2/01-sm.webp', reelAt: 80, project: 'the-rig-s2' },
     { title: 'Those About to Die', network: 'Peacock', year: 2024, studio: 'Alps Studios', role: 'Title sequence assets', still: '', reelAt: null },
     { title: 'Woodwalkers', network: 'Feature film', year: 2024, studio: 'Alps Studios', role: 'Assets', still: '', reelAt: null }
   ],
