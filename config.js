@@ -18,7 +18,7 @@ window.SiteConfig = {
   bio: [
     'I\'m an asset artist based in Turin. Assets are the core of what I do: hard surface and organic, for film, series, games and real-time. But I love every side of 3D, and I\'ve been lucky enough to work across almost the whole pipeline, from modeling and texturing to lookdev, lighting and rendering.',
     'That range is what makes my assets better: I know what lookdev, lighting and the final shot will ask of a model, and I build with that in mind. I\'ve worked on vehicles for <em>Gran Turismo</em> and assets for Netflix and Apple TV+ productions at UPP and Alps Studios, as well as retail, AR, archviz and product projects for brands such as Oakley and Nexi.',
-    'I pick up new software and workflows quickly, and years of remote and freelance work have made me independent and well organised.'
+    'Self-taught in 3D after a degree in industrial design, I pick up new software and workflows quickly, and years of remote and freelance work have made me independent and well organised.'
   ],
   software: ['Maya', 'ZBrush', 'Blender', 'Houdini (Solaris / USD)', 'Substance Painter', 'Marvelous Designer', 'Arnold', 'Karma', 'Cycles', 'Unreal Engine', 'Nuke', 'ShotGrid'],
   /* Film & series: shown right under the hero. still = optional frame (assets/img/film/...), reelAt = optional reel timecode in seconds, project = id of its breakdown page */
