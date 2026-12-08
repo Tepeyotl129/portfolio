@@ -140,7 +140,7 @@
             <button class="more-toggle" id="more-toggle" type="button" aria-expanded="false" aria-controls="more">More work <span class="more-count" id="more-count"></span> <span class="more-arrow">▾</span></button>
             <a class="head-link" id="as-archive" href="#" target="_blank" rel="noopener">Full archive on ArtStation ↗</a>
           </div>
-          <div class="more-grid" id="more" hidden></div>
+          <div class="more-list" id="more" hidden><ol class="ml-items" id="ml-items"></ol><div class="ml-preview" id="ml-preview" aria-hidden="true"></div></div>
         </div>
       </div>
     </section>
@@ -272,11 +272,21 @@
         <span class="card-img"><img src="${esc(i < big ? p.cover : small(p.cover))}" alt="${esc(p.title)}" loading="${i < 3 ? 'eager' : 'lazy'}" style="object-position:${esc(p.coverPos)}"><span class="card-cta">View project</span></span>
         <span class="card-cap"><span class="card-title">${esc(p.title)}</span><span class="card-sub">${esc(meta(p))}</span></span>
       </button>`).join('');
-    $('more').innerHTML = more.map(p => `
-      <button class="mini" type="button" data-id="${esc(p.id)}">
-        <span class="mini-img"><img src="${esc(small(p.cover))}" alt="${esc(p.title)}" loading="lazy" style="object-position:${esc(p.coverPos)}"></span>
-        <span class="mini-title">${esc(p.title)}</span><span class="mini-sub">${esc(meta(p))}</span>
-      </button>`).join('');
+    /* More work: typographic index; the hovered/focused row drives the preview */
+    $('ml-items').innerHTML = more.map((p, i) => `
+      <li><button class="ml-row${i === 0 ? ' is-on' : ''}" type="button" data-id="${esc(p.id)}" data-i="${i}">
+        <span class="ml-num">${String(i + 1).padStart(2, '0')}</span>
+        <span class="ml-thumb"><img src="${esc(small(p.cover))}" alt="" loading="lazy" style="object-position:${esc(p.coverPos)}"></span>
+        <span class="ml-title">${esc(p.title)}</span>
+        <span class="ml-meta">${esc(meta(p))}</span>
+      </button></li>`).join('');
+    $('ml-preview').innerHTML = more.map((p, i) => `<img class="${i === 0 ? 'is-on' : ''}" src="${esc(small(p.cover))}" alt="" loading="lazy" style="object-position:${esc(p.coverPos)}">`).join('');
+    const mlShow = i => {
+      $('ml-items').querySelectorAll('.ml-row').forEach(r => r.classList.toggle('is-on', +r.dataset.i === i));
+      $('ml-preview').querySelectorAll('img').forEach((im, k) => im.classList.toggle('is-on', k === i));
+    };
+    $('ml-items').addEventListener('pointerover', e => { const r = e.target.closest('.ml-row'); if (r) mlShow(+r.dataset.i); });
+    $('ml-items').addEventListener('focusin', e => { const r = e.target.closest('.ml-row'); if (r) mlShow(+r.dataset.i); });
     $('more-wrap').hidden = !more.length;
     $('more-count').textContent = `(${more.length})`;
     $('more-toggle').addEventListener('click', e => {
