@@ -10,7 +10,7 @@ window.SiteConfig = {
     title: 'The Simpsons: Hit & Run',
     meta: 'Game · Forge Studios · Unreal Engine',
     youtube: 'fQPzGObO_pY',
-    text: 'I modeled and textured the hero vehicle and implemented it in Unreal Engine, along with many secondary vehicles and props. The challenge was translating Disney\u2019s 2D concepts into 3D while staying faithful to the unmistakable Simpsons style.'
+    text: 'I modeled and textured four hero vehicles and implemented them in Unreal Engine, along with many secondary vehicles and props. The challenge was translating Disney\u2019s 2D concepts into 3D while staying faithful to the unmistakable Simpsons style.'
   },
   location: 'Turin, Italy',
   email: 'andrea.bellinivfx@gmail.com',
@@ -54,7 +54,7 @@ window.SiteConfig = {
     ['Conclave', 'Focus Features', 'Assets'],
     ['Five Days at Memorial', 'Apple TV+', 'Assets'],
     ['The Rig · Season 2', 'Prime Video', 'Assets, lighting support'],
-    ['The Simpsons: Hit & Run', 'Forge Studios', 'Hero vehicle, vehicles & props, Unreal Engine']
+    ['The Simpsons: Hit & Run', 'Forge Studios', 'Hero vehicles, vehicles & props, Unreal Engine']
   ]
 };
 
