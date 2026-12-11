@@ -4,6 +4,14 @@ window.SiteConfig = {
   role: 'Asset Artist',
   tagline: 'Hard surface & organic for VFX and real-time.',
   availability: 'Available for remote work',
+  /* Latest release: featured right under the hero. Remove or set to null to hide. */
+  latest: {
+    kicker: 'Just announced',
+    title: 'The Simpsons: Hit & Run',
+    meta: 'Game · Forge Studios · Unreal Engine',
+    youtube: 'fQPzGObO_pY',
+    text: 'I modeled and textured the hero vehicle and implemented it in Unreal Engine, along with many secondary vehicles and props. The challenge was translating Disney\u2019s 2D concepts into 3D while staying faithful to the unmistakable Simpsons style.'
+  },
   location: 'Turin, Italy',
   email: 'andrea.bellinivfx@gmail.com',
   phone: '+39 370 306 7784',
@@ -46,7 +54,7 @@ window.SiteConfig = {
     ['Conclave', 'Focus Features', 'Assets'],
     ['Five Days at Memorial', 'Apple TV+', 'Assets'],
     ['The Rig · Season 2', 'Prime Video', 'Assets, lighting support'],
-    ['AAA game (unannounced)', 'Forge Studios', 'Vehicles, Unreal Engine']
+    ['The Simpsons: Hit & Run', 'Forge Studios', 'Hero vehicle, vehicles & props, Unreal Engine']
   ]
 };
 

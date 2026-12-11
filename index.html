@@ -87,6 +87,7 @@
       <div class="hero-media"><img src="assets/video/hero/reel-loop-poster.webp" alt="" fetchpriority="high"><video id="hero-video" src="assets/video/hero/reel-loop.mp4" poster="assets/video/hero/reel-loop-poster.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div>
       <div class="hero-inner">
         <div>
+          <a class="hero-new" id="hero-new" href="#latest" hidden><span class="hero-new-tag">New</span><span id="hero-new-text"></span> <span aria-hidden="true">↓</span></a>
           <h1 class="hero-name"><span>Andrea Bellini</span> <em id="hero-role">Asset Artist</em></h1>
           <p class="hero-tag" id="hero-tag">Hard surface &amp; organic for VFX and real-time.</p>
           <p class="avail" id="hero-avail">Available for remote work</p>
@@ -96,9 +97,23 @@
           <a class="btn" href="#work">View work</a>
         </div>
       </div>
-      <button class="scroll-hint" id="scroll-hint" type="button" aria-label="Scroll to film &amp; series">
+      <button class="scroll-hint" id="scroll-hint" type="button" aria-label="Scroll down">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
       </button>
+    </section>
+
+    <!-- ══ LATEST RELEASE ══ -->
+    <section class="section-pad latest-section" id="latest" hidden>
+      <div class="container latest">
+        <div class="latest-media" id="latest-media"></div>
+        <div class="latest-text">
+          <p class="latest-kicker" id="latest-kicker"></p>
+          <h2 class="latest-title" id="latest-title"></h2>
+          <p class="latest-meta" id="latest-meta"></p>
+          <p class="latest-body" id="latest-body"></p>
+          <a class="head-link" id="latest-yt" href="#" target="_blank" rel="noopener">Watch on YouTube ↗</a>
+        </div>
+      </div>
     </section>
 
     <!-- ══ FILM & SERIES ══ -->
@@ -226,6 +241,23 @@
     $('hero-role').textContent = C.role;
     $('hero-tag').textContent = C.tagline;
     $('hero-avail').textContent = C.availability;
+    /* Latest release: thumbnail first, the YouTube player loads only on click */
+    if (C.latest && C.latest.youtube) {
+      const L = C.latest, yid = encodeURIComponent(L.youtube);
+      $('hero-new-text').textContent = `${L.title} — trailer`; $('hero-new').hidden = false;
+      $('latest-kicker').textContent = L.kicker || '';
+      $('latest-title').textContent = L.title;
+      $('latest-meta').textContent = L.meta || '';
+      $('latest-body').textContent = L.text || '';
+      $('latest-yt').href = `https://www.youtube.com/watch?v=${yid}`;
+      $('latest-media').innerHTML = `<button class="yt" id="latest-play" type="button" aria-label="Play the ${esc(L.title)} trailer">
+        <img src="https://i.ytimg.com/vi/${yid}/maxresdefault.jpg" alt="${esc(L.title)} trailer" loading="lazy">
+        <span class="yt-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Play trailer</span></button>`;
+      $('latest-play').addEventListener('click', () => {
+        $('latest-media').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yid}?autoplay=1&rel=0" title="${esc(L.title)} trailer" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      });
+      $('latest').hidden = false;
+    }
     $('bio').innerHTML = C.bio.map(p => `<p>${p}</p>`).join('');
     $('photo').innerHTML = C.photoUrl ? `<img src="${esc(C.photoUrl)}" alt="${esc(C.name)} harvesting olives" loading="lazy">` : `<span class="photo-initials">AB</span>`;
     if (C.photoUrl && C.photoCaption) { $('photo-cap').textContent = C.photoCaption; $('photo-cap').hidden = false; }
@@ -382,7 +414,7 @@
     document.querySelectorAll('[data-close]').forEach(a => a.addEventListener('click', () => {
       mnav.classList.remove('open'); toggle.classList.remove('active'); toggle.setAttribute('aria-expanded', false); document.body.style.overflow = '';
     }));
-    $('scroll-hint').addEventListener('click', () => $('film').scrollIntoView({ behavior: 'smooth' }));
+    $('scroll-hint').addEventListener('click', () => ($('latest').hidden ? $('film') : $('latest')).scrollIntoView({ behavior: 'smooth' }));
   }
   </script>
 </body>
