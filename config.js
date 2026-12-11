@@ -8,7 +8,7 @@ window.SiteConfig = {
   latest: {
     kicker: 'Just announced',
     title: 'The Simpsons: Hit & Run',
-    meta: 'Game · Forge Studios · Unreal Engine',
+    meta: 'AAA game · Forge Studios · Unreal Engine',
     youtube: 'fQPzGObO_pY',
     text: 'I modeled and textured four hero vehicles and implemented them in Unreal Engine, along with many secondary vehicles and props. The challenge was translating Disney\u2019s 2D concepts into 3D while staying faithful to the unmistakable Simpsons style.'
   },
@@ -25,7 +25,7 @@ window.SiteConfig = {
   photoCaption: 'Actually, my real dream job.',
   bio: [
     'I\'m an asset artist based in Turin. Assets are the core of what I do: hard surface and organic, for film, series, games and real-time. But I love every side of 3D, and I\'ve been lucky enough to work across almost the whole pipeline, from modeling and texturing to lookdev, lighting and rendering.',
-    'That range is what makes my assets better: I know what lookdev, lighting and the final shot will ask of a model, and I build with that in mind. I\'ve worked on vehicles for <em>Gran Turismo</em> and assets for Netflix and Apple TV+ productions at UPP and Alps Studios, as well as retail, AR, archviz and product projects for brands such as Oakley and Nexi.',
+    'That range is what makes my assets better: I know what lookdev, lighting and the final shot will ask of a model, and I build with that in mind. I\'ve worked on vehicles for <em>Gran Turismo</em> and the AAA game <em>The Simpsons: Hit &amp; Run</em>, on assets for Netflix and Apple TV+ productions at UPP and Alps Studios, and on retail, AR, archviz and product projects for brands such as Oakley and Nexi.',
     'Self-taught in 3D after a degree in industrial design, I pick up new software and workflows quickly, and years of remote and freelance work have made me independent and well organised.'
   ],
   software: ['Maya', 'ZBrush', 'Blender', 'Houdini (Solaris / USD)', 'Substance Painter', 'Marvelous Designer', 'Arnold', 'Karma', 'Cycles', 'Unreal Engine', 'Nuke', 'ShotGrid'],
@@ -34,7 +34,7 @@ window.SiteConfig = {
     { title: 'Hard surface modeling', text: 'Vehicles, props and environments with clean topology and accurate shapes, from hero film cars to game-ready assets.' },
     { title: 'Organic sculpting', text: 'Characters and creatures built on anatomy, with skin and surface detail that holds up in close-up.' },
     { title: 'Texturing, lookdev & lighting', text: 'PBR texturing in Substance Painter and lookdev in Karma, Arnold and Unreal Engine, so every asset reads right in its shot.' },
-    { title: 'Real-time & product', text: 'Unreal Engine environments, AR-ready assets and product visualisation for brands, from model to final delivery.' }
+    { title: 'Games & real-time', text: 'Game-ready hero vehicles and props in Unreal Engine for the AAA title The Simpsons: Hit & Run, plus real-time environments, AR-ready assets and product visualisation.' }
   ],
   /* Film & series: shown right under the hero. still = optional frame (assets/img/film/...), reelAt = optional reel timecode in seconds, project = id of its breakdown page */
   productions: [
