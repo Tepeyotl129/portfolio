@@ -14,7 +14,6 @@ window.SiteConfig = {
   },
   location: 'Turin, Italy',
   email: 'andrea.bellinivfx@gmail.com',
-  phone: '+39 370 306 7784',
   linkedin: 'https://www.linkedin.com/in/andreabellini-vfx/',
   artstation: 'https://www.artstation.com/maudit',
   imdb: 'https://www.imdb.com/name/nm13406880/',

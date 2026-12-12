@@ -9,7 +9,9 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Andrea Bellini — Asset Artist">
   <meta property="og:description" content="Asset Artist — Hard surface &amp; organic for VFX and real-time.">
-  <meta property="og:image" content="https://portfolio.andrea-bellinivfx.workers.dev/assets/img/elf/01.webp">
+  <meta property="og:image" content="https://andreabellini.xyz/assets/img/elf/01.webp">
+  <meta property="og:url" content="https://andreabellini.xyz/">
+  <link rel="canonical" href="https://andreabellini.xyz/">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -208,7 +210,6 @@
         <a class="contact-email" id="c-email" href="#"></a>
         <ul class="contact-list">
           <li><span>Based in</span><span id="c-loc"></span></li>
-          <li><span>Phone</span><span><button class="phone-reveal-btn" id="phone-btn" type="button">Click to reveal</button><span id="c-phone" hidden></span></span></li>
           <li><span>Links</span><span class="c-links" id="c-links"></span></li>
         </ul>
       </div>
@@ -285,11 +286,9 @@
     $('reel-vimeo-link').href = C.vimeoUrl;
     $('c-email').textContent = C.email; $('c-email').href = 'mailto:' + C.email;
     $('c-loc').textContent = C.location;
-    $('c-phone').textContent = C.phone;
     $('c-links').innerHTML = [['ArtStation', C.artstation], ['LinkedIn', C.linkedin], ['Vimeo', C.vimeoUrl], ['IMDb', C.imdb]]
       .filter(l => l[1]).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>`).join('');
     $('footer-copy').textContent = `© ${new Date().getFullYear()} ${C.name} — ${C.role}`;
-    $('phone-btn').addEventListener('click', () => { $('phone-btn').hidden = true; $('c-phone').hidden = false; });
 
     /* Work grid: the first card(s) go large so rows always close evenly */
     const wide = featured.filter(p => p.wide), rest = featured.filter(p => !p.wide);
