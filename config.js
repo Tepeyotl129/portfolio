@@ -229,8 +229,8 @@ window.PortfolioProjects = [
       "High-to-low poly real-time asset: 2,500 tris, one material, one texture set.",
       "Rigged opening animation; lookdev in Unreal Engine 5 with a fuzz mask for the velvet."
     ],
-    "cover": "assets/img/jewelry-box/02.webp",
-    "coverPos": "72% center",
+    "cover": "assets/img/jewelry-box/cover-open.webp",
+    "coverPos": "center",
     "heroVideo": "assets/video/jewelry-box/beauty.mp4",
     "heroPoster": "assets/img/jewelry-box/beauty-poster.webp",
     "turntables": [],
