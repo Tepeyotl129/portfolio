@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Andrea Bellini — 3D Asset Artist</title>
+  <meta name="description" content="3D Asset Artist. Hard surface and organic assets for films, series and AAA games.">
+  <meta name="theme-color" content="#edeee5">
+  <link rel="preload" href="fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+  <a class="mark" href="#top" aria-label="Andrea Bellini, back to top">AB</a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+  <nav class="menu" id="menu" aria-label="Main" hidden>
+    <a href="#work">Work</a><a href="#model">Breakdowns</a><a href="#credits">Credits</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+
+  <main id="top">
+    <!-- first screen: moving work above, who and what below -->
+    <section class="hero">
+      <a class="hero-media" id="reel-link" target="_blank" rel="noopener" aria-label="Watch the demo reel on Vimeo">
+        <video id="hero-video" src="../assets/video/hero/reel-loop.mp4" poster="../assets/video/hero/reel-loop-poster.webp" muted loop playsinline autoplay></video>
+        <span class="chip">Watch reel ↗</span>
+      </a>
+      <div class="hero-type">
+        <h1><span class="fit">3D Asset Artist</span></h1>
+        <div class="hero-foot">
+          <p class="who">Andrea Bellini<br>Turin — available remote</p>
+          <p class="what">Hard surface and organic assets for film and AAA games. The Simpsons: Hit &amp; Run, Gran Turismo, Netflix, Apple&nbsp;TV+.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- latest release as a full spread -->
+    <section class="spread" id="latest">
+      <a class="spread-media" id="trailer" target="_blank" rel="noopener"><img id="trailer-img" alt="The Simpsons: Hit &amp; Run trailer" loading="lazy"><span class="chip">Play trailer ↗</span></a>
+      <h2 class="giant">The Simpsons<br>Hit &amp; Run</h2>
+      <div class="spread-foot"><p id="latest-meta"></p><p id="latest-text"></p></div>
+    </section>
+
+    <!-- works: names scroll past, the current one opens its image -->
+    <section class="works" id="work">
+      <div class="works-stick" id="works-stick">
+        <p class="works-tag">Selected works</p>
+        <ol class="thumbs" id="thumbs"></ol>
+        <ol class="names" id="names"></ol>
+        <p class="works-info" id="works-info" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="model" id="model">
+      <div class="model-track" id="model-track">
+        <div class="model-stick">
+          <div class="model-media" id="model-media">
+            <img id="m-final" alt=""><img class="m-model" id="m-model" alt="">
+            <span class="m-line" aria-hidden="true"></span>
+          </div>
+          <h2 class="giant">Model<br>to final</h2>
+          <div class="spread-foot"><p id="m-title"></p><p id="m-text"></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="credits">
+      <header class="block-head"><h2>Credits</h2><a id="imdb-link" target="_blank" rel="noopener">IMDb ↗</a></header>
+      <ol id="credit-list"></ol>
+    </section>
+
+    <section class="block">
+      <header class="block-head"><h2>What I do</h2></header>
+      <ol class="skills" id="skill-list"></ol>
+      <p class="tools" id="tools"></p>
+    </section>
+
+    <section class="block" id="more">
+      <header class="block-head"><h2>More work</h2><a id="as-link" target="_blank" rel="noopener">ArtStation ↗</a></header>
+      <div class="tiles" id="rail"></div>
+      <header class="block-head sub"><h3>Beyond film and games</h3></header>
+      <div class="tiles wide" id="beyond"></div>
+    </section>
+
+    <section class="block about" id="about">
+      <figure><img src="../assets/img/about/andrea.webp" alt="Andrea Bellini harvesting olives" loading="lazy" width="900" height="1200"><figcaption id="photo-cap"></figcaption></figure>
+      <div><h2>About</h2><div id="bio"></div></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <p class="avail" id="avail"></p>
+      <h2 class="giant"><span class="fit">Let’s talk</span></h2>
+      <a class="mail" id="mail"></a>
+      <p class="actions"><a class="btn solid" id="cv" download>Download CV</a><button class="btn" id="copy" type="button">Copy email</button></p>
+      <footer><p>© <span id="year"></span> Andrea Bellini · Preview</p><p id="socials"></p></footer>
+    </section>
+  </main>
+
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="s-title" hidden>
+    <div class="sheet-bar"><button type="button" id="s-close">Close ✕</button></div>
+    <article class="sheet-body" id="s-body"></article>
+  </div>
+
+  <script src="../config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
