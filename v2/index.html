@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Andrea Bellini — 3D Asset Artist</title>
+  <meta name="description" content="3D Asset Artist. Hard surface and organic assets for films, series and AAA games.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+  <header class="top">
+    <a class="logo" href="#top">Andrea Bellini</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#reel">Reel</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-head">
+        <p class="label">3D Asset Artist — Turin, available remote</p>
+        <h1>Hard surface and organic assets for film and AAA games.</h1>
+        <div class="hero-row">
+          <p class="proof">The Simpsons: Hit &amp; Run · Gran Turismo · Netflix · Apple&nbsp;TV+</p>
+          <p class="actions"><a class="btn solid" href="#work">View work</a><a class="btn" href="#reel">Watch reel</a></p>
+        </div>
+      </div>
+      <div class="hero-shots">
+        <button type="button" class="shot a" data-open="gran-turismo"><span class="ph"><img src="../assets/img/film/gran-turismo.webp" alt="Gran Turismo: hero GT-R" width="1200" height="503" fetchpriority="high"></span><span class="cap">Gran Turismo</span></button>
+        <button type="button" class="shot b" data-open="elf"><span class="ph"><img src="../assets/img/elf/01.webp" alt="Elf character" width="1600" height="1433" fetchpriority="high"></span><span class="cap">Elf</span></button>
+        <button type="button" class="shot c" data-open="hakkerskaldyr"><span class="ph"><img src="../assets/img/hakkerskaldyr/02.webp" alt="Hakkerskaldyr creature" width="1600" height="1600" fetchpriority="high"></span><span class="cap">Hakkerskaldyr</span></button>
+      </div>
+    </section>
+
+    <section class="work dark" id="work">
+      <div class="wrap">
+        <header class="head rv"><h2>Selected work</h2></header>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section class="craft" id="craft">
+      <div class="wipe-track" id="wipe-track">
+        <div class="wipe-stick wrap">
+          <header class="head"><h2>From model to final frame</h2><p>Scroll, or drag the line.</p></header>
+          <div class="wipe" id="wipe">
+            <img class="w-final" id="w-final" alt="">
+            <img class="w-model" id="w-model" alt="">
+            <div class="w-line" id="w-line" aria-hidden="true"><span></span></div>
+            <span class="w-tag l">Model</span><span class="w-tag r">Final</span>
+            <input id="w-range" type="range" min="0" max="100" value="50" aria-label="Compare model and final frame">
+          </div>
+          <div class="wipe-info">
+            <div><h3 id="w-title"></h3><p id="w-text"></p></div>
+            <ol class="wipe-dots" id="wipe-dots"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reel dark" id="reel">
+      <div class="wrap">
+        <header class="head rv"><h2>Demo reel</h2><a class="link" id="vimeo-link" target="_blank" rel="noopener">Vimeo ↗</a></header>
+        <div class="reel-box rv" id="reel-box">
+          <button type="button" id="reel-play" aria-label="Play demo reel">
+            <img src="../assets/video/hero/reel-loop-poster.webp" alt="" loading="lazy">
+            <video src="../assets/video/hero/reel-loop.mp4" muted loop playsinline preload="none" data-auto></video>
+            <span class="play">Play reel</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="credits">
+      <header class="head rv"><h2>Credits</h2><a class="link" id="imdb-link" target="_blank" rel="noopener">IMDb ↗</a></header>
+      <ol id="credit-list"></ol>
+    </section>
+
+    <section class="section wrap">
+      <header class="head rv"><h2>What I do</h2></header>
+      <ol class="skills" id="skill-list"></ol>
+      <p class="tools rv" id="tools"></p>
+    </section>
+
+    <section class="section wrap" id="more">
+      <header class="head rv"><h2>More work</h2><a class="link" id="as-link" target="_blank" rel="noopener">ArtStation ↗</a></header>
+      <div class="tiles" id="rail"></div>
+      <header class="head sub rv"><h3>Beyond film and games</h3></header>
+      <div class="tiles wide" id="beyond"></div>
+    </section>
+
+    <section class="section wrap about" id="about">
+      <figure class="rv">
+        <img src="../assets/img/about/andrea.webp" alt="Andrea Bellini harvesting olives" loading="lazy" width="900" height="1200">
+        <figcaption id="photo-cap"></figcaption>
+      </figure>
+      <div><h2 class="rv">About</h2><div id="bio"></div></div>
+    </section>
+
+    <section class="contact dark" id="contact">
+      <div class="wrap">
+        <p class="label rv" id="avail"></p>
+        <h2 class="rv">Looking for an asset artist?</h2>
+        <a class="mail rv" id="mail"></a>
+        <p class="actions rv"><a class="btn solid" id="cv" download>Download CV</a><button class="btn" id="copy" type="button">Copy email</button></p>
+        <div class="foot"><p class="socials" id="socials"></p><p>© <span id="year"></span> Andrea Bellini · Preview</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="s-title" hidden>
+    <div class="sheet-bar"><button type="button" id="s-close">Close ✕</button></div>
+    <article class="sheet-body" id="s-body"></article>
+  </div>
+
+  <script src="../config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
