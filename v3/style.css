@@ -53,7 +53,7 @@ h1, h2, h3, .giant { font-weight: 800; text-transform: uppercase; line-height: .
 .row button, .row a { position: absolute; display: block; border: 0; background: none; padding: 0; text-decoration: none; color: inherit; }
 .row .pic { left: 0; top: 0; width: var(--w); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--w) / -2); overflow: hidden; background: #000; transform: scale(var(--a, 0)); }
 .row .pic img, .row .pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.row .nm { left: 0; top: 0; width: max-content; max-width: var(--nw); text-align: left; font-weight: 800; text-transform: uppercase; line-height: .92; letter-spacing: -.015em; font-size: var(--fs); translate: var(--nx) var(--ny); }
+.row .nm { left: 0; top: 0; width: max-content; max-width: var(--nw); text-align: left; font-weight: 800; text-transform: uppercase; line-height: 1.02; letter-spacing: -.015em; font-size: var(--fs); translate: var(--nx) var(--ny); }
 .row .nm small { display: block; font-size: 11px; letter-spacing: 0; font-weight: 700; margin-bottom: 4px; }
 .thumbs { position: absolute; left: var(--pad); top: 50%; translate: 0 -50%; display: grid; gap: 6px; z-index: 3; }
 .thumbs button { display: block; width: 62px; height: min(40px, 6.4svh); padding: 0; border: 0; background: #000; opacity: .38; transition: opacity .3s, width .3s var(--ease); overflow: hidden; }
