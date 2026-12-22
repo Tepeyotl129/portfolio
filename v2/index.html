@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Andrea Bellini — 3D Asset Artist</title>
   <meta name="description" content="3D Asset Artist. Hard surface and organic assets for films, series and AAA games.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#edeee5">
   <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js')</script>
@@ -16,8 +16,8 @@
   <header class="top">
     <a class="logo" href="#top">Andrea Bellini</a>
     <nav aria-label="Main">
-      <a href="#work">Work</a>
       <a href="#reel">Reel</a>
+      <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -34,9 +34,22 @@
         </div>
       </div>
       <div class="hero-shots">
-        <button type="button" class="shot a" data-open="gran-turismo"><span class="ph"><img src="../assets/img/film/gran-turismo.webp" alt="Gran Turismo: hero GT-R" width="1200" height="503" fetchpriority="high"></span><span class="cap">Gran Turismo</span></button>
+        <a class="shot a" id="hero-latest" href="https://www.youtube.com/watch?v=fQPzGObO_pY" target="_blank" rel="noopener"><span class="ph"><img src="https://i.ytimg.com/vi/fQPzGObO_pY/maxresdefault.jpg" alt="The Simpsons: Hit &amp; Run trailer" width="1280" height="720" fetchpriority="high"></span><span class="cap">The Simpsons: Hit &amp; Run — watch the trailer ↗</span></a>
         <button type="button" class="shot b" data-open="elf"><span class="ph"><img src="../assets/img/elf/01.webp" alt="Elf character" width="1600" height="1433" fetchpriority="high"></span><span class="cap">Elf</span></button>
         <button type="button" class="shot c" data-open="hakkerskaldyr"><span class="ph"><img src="../assets/img/hakkerskaldyr/02.webp" alt="Hakkerskaldyr creature" width="1600" height="1600" fetchpriority="high"></span><span class="cap">Hakkerskaldyr</span></button>
+      </div>
+    </section>
+
+    <section class="reel dark" id="reel">
+      <div class="wrap">
+        <header class="head rv"><h2>Demo reel</h2><a class="link" id="vimeo-link" target="_blank" rel="noopener">Vimeo ↗</a></header>
+        <div class="reel-box rv" id="reel-box">
+          <button type="button" id="reel-play" aria-label="Play demo reel">
+            <img src="../assets/video/hero/reel-loop-poster.webp" alt="" loading="lazy">
+            <video src="../assets/video/hero/reel-loop.mp4" muted loop playsinline preload="none" data-auto></video>
+            <span class="play">Play reel</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -66,28 +79,9 @@
       </div>
     </section>
 
-    <section class="reel dark" id="reel">
-      <div class="wrap">
-        <header class="head rv"><h2>Demo reel</h2><a class="link" id="vimeo-link" target="_blank" rel="noopener">Vimeo ↗</a></header>
-        <div class="reel-box rv" id="reel-box">
-          <button type="button" id="reel-play" aria-label="Play demo reel">
-            <img src="../assets/video/hero/reel-loop-poster.webp" alt="" loading="lazy">
-            <video src="../assets/video/hero/reel-loop.mp4" muted loop playsinline preload="none" data-auto></video>
-            <span class="play">Play reel</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
     <section class="section wrap" id="credits">
       <header class="head rv"><h2>Credits</h2><a class="link" id="imdb-link" target="_blank" rel="noopener">IMDb ↗</a></header>
       <ol id="credit-list"></ol>
-    </section>
-
-    <section class="section wrap">
-      <header class="head rv"><h2>What I do</h2></header>
-      <ol class="skills" id="skill-list"></ol>
-      <p class="tools rv" id="tools"></p>
     </section>
 
     <section class="section wrap" id="more">
@@ -95,6 +89,7 @@
       <div class="tiles" id="rail"></div>
       <header class="head sub rv"><h3>Beyond film and games</h3></header>
       <div class="tiles wide" id="beyond"></div>
+      <p class="all"><button type="button" class="btn" id="show-all" aria-expanded="false">Show all projects</button></p>
     </section>
 
     <section class="section wrap about" id="about">
@@ -102,7 +97,11 @@
         <img src="../assets/img/about/andrea.webp" alt="Andrea Bellini harvesting olives" loading="lazy" width="900" height="1200">
         <figcaption id="photo-cap"></figcaption>
       </figure>
-      <div><h2 class="rv">About</h2><div id="bio"></div></div>
+      <div><h2 class="rv">About</h2><div id="bio"></div>
+        <h3 class="rv what">What I do</h3>
+        <ol class="skills" id="skill-list"></ol>
+        <p class="tools rv" id="tools"></p>
+      </div>
     </section>
 
     <section class="contact dark" id="contact">

@@ -11,13 +11,13 @@
 
   /* ── selected work ── */
   const work = [
+    L && { yt: L.youtube, full: 1, title: L.title, kicker: L.meta, role: L.text },
     { id: 'gran-turismo', full: 1, kicker: 'Film · Sony Pictures · UPP', img: 'assets/img/gran-turismo/07.webp', pos: '55% 50%',
       role: 'Hero GT-R refinement (tyres, brakes, back bumper), helicopter, blue car, podium and background buildings.' },
-    L && { yt: L.youtube, full: 1, title: L.title, kicker: L.meta, role: L.text },
-    { id: 'elf', kicker: 'Organic · Unreal Engine 5', img: 'assets/img/elf/07.webp', pos: '50% 50%',
+    { id: 'elf', kicker: 'Organic · Unreal Engine 5', img: 'assets/img/elf/03.webp', pos: '50% 40%',
       role: 'Character from a 2D concept. Sculpted in ZBrush; lookdev and final frames in Unreal Engine 5 with Path Tracing.' },
     { id: 'hakkerskaldyr', kicker: 'Creature · Own design', img: 'assets/img/hakkerskaldyr/01.webp', pos: '40% 30%' },
-    { id: 'the-rig-s2', full: 1, title: 'The Rig · Season 2', kicker: 'Series · Prime Video · Alps Studios', img: 'assets/img/the-rig-s2/01.webp', pos: '40% 50%',
+    { id: 'the-rig-s2', full: 1, title: 'The Rig · Season 2', kicker: 'Series · Prime Video · Alps Studios', img: 'assets/img/the-rig-s2/01.webp', pos: '40% 50%', lift: 1,
       role: 'Rig interior: model, texture, lookdev and lighting (everything except the ice FX), plus ice environment sculpting.' },
     { id: 'jewelry-box', kicker: 'Real-time prop · 2,500 tris', img: 'assets/img/jewelry-box/cover-open.webp', video: 'assets/video/jewelry-box/beauty.mp4', pos: '50% 50%' },
     { id: 'gebaur-storer', kicker: 'Hard surface · Sub-d', img: 'assets/img/gebaur-storer/03.webp', pos: '50% 50%' }
@@ -30,7 +30,7 @@
       : `<button type="button" data-open="${esc(p.id)}" aria-label="${esc(title)}: view breakdown">${w.video
           ? `<video src="${src(w.video)}" poster="${src(w.img)}" muted loop playsinline preload="none" data-auto style="object-position:${w.pos}"></video>`
           : `<img src="${src(w.img)}" alt="${esc(title)}" loading="lazy" style="object-position:${w.pos}">`}</button>`;
-    return `<article class="item${w.full ? ' full' : ''}${w.yt ? ' video16' : ''}"><div class="ph">${media}</div>
+    return `<article class="item${w.lift ? ' lift' : ''}${w.full ? ' full' : ''}${w.yt ? ' video16' : ''}"><div class="ph">${media}</div>
       <div class="meta"><div><p class="label">${esc(w.kicker)}</p><h3>${esc(title)}</h3></div>
       <div><p class="role">${esc(w.role || (p.summary || []).join(' '))}</p>
       ${p ? `<button type="button" class="link" data-open="${esc(p.id)}">View breakdown</button>`
@@ -41,8 +41,8 @@
   /* ── model → final ── */
   const pairs = [
     { a: 'wipe/five-model', b: 'wipe/five-final', pos: '38% 50%', t: 'Five Days at Memorial', x: 'Apple TV+ · Main hospital building and surrounding houses for the full-CG aerial shots. Modeling and UVs.' },
-    { a: 'gran-turismo/08', b: 'gran-turismo/07', pos: '62% 50%', t: 'Gran Turismo', x: 'Sony Pictures · Podium and background buildings: modeling, UVs, texture and lookdev.' },
-    { a: 'wipe/carry-model', b: 'wipe/carry-final', pos: '78% 50%', t: 'Carry-On', x: 'Netflix · Airport baggage train, carts and part of the airport environment. Modeling and texturing.' }
+    { a: 'wipe/carry-model', b: 'wipe/carry-final', pos: '78% 50%', t: 'Carry-On', x: 'Netflix · Airport baggage train, carts and part of the airport environment. Modeling and texturing.' },
+    { a: 'gran-turismo/08', b: 'gran-turismo/07', pos: '62% 50%', t: 'Gran Turismo', x: 'Sony Pictures · Podium and background buildings: modeling, UVs, texture and lookdev.' }
   ];
   const frameSrc = f => f.startsWith('wipe/') ? f + '.webp' : src(`assets/img/${f}.webp`);
   const wipe = $('wipe'), range = $('w-range');
@@ -88,9 +88,17 @@
   $('tools').textContent = C.software.join(' · ');
   const tile = p => `<button type="button" class="tile" data-open="${esc(p.id)}"><span class="ph"><img src="${src(small(p.cover))}" alt="" loading="lazy" style="object-position:${esc(p.coverPos)}"></span><b>${esc(p.title)}</b><small>${esc([p.category, p.year].filter(Boolean).join(' · '))}</small></button>`;
   const shown = new Set([...work.map(w => w.id), 'gran-turismo']);
-  const rest = ALL.filter(p => !shown.has(p.id) && !p.section);
-  $('rail').innerHTML = rest.map(tile).join('');
-  $('beyond').innerHTML = ALL.filter(p => p.section === 'beyond').map(tile).join('');
+  /* the strongest pieces up front, the rest one click away */
+  const best = ['portrait', 'mountain', 'mordred', 'minotaur', 'oakley-san-babila', 'acorns', 'villa-gelendzhik'];
+  const list = items => [...items].sort((x, y) => best.includes(y.id) - best.includes(x.id))
+    .map(p => best.includes(p.id) ? tile(p) : tile(p).replace('class="tile"', 'class="tile extra" hidden')).join('');
+  $('rail').innerHTML = list(ALL.filter(p => !shown.has(p.id) && !p.section));
+  $('beyond').innerHTML = list(ALL.filter(p => p.section === 'beyond'));
+  $('show-all').addEventListener('click', e => {
+    const open = e.target.getAttribute('aria-expanded') !== 'true';
+    document.querySelectorAll('.tile.extra').forEach(t => t.hidden = !open);
+    e.target.setAttribute('aria-expanded', open); e.target.textContent = open ? 'Show fewer' : 'Show all projects';
+  });
   $('bio').innerHTML = C.bio.map(p => `<p class="rv">${p}</p>`).join('');
   $('photo-cap').textContent = C.photoCaption || '';
   $('avail').textContent = `${C.availability} · ${C.location}`;
