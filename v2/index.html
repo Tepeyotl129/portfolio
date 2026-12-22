@@ -53,29 +53,16 @@
       </div>
     </section>
 
+    <section class="what wrap" aria-labelledby="what-h">
+      <header class="head rv"><h2 id="what-h">What I do</h2></header>
+      <ol class="skills" id="skill-list"></ol>
+      <p class="tools rv" id="tools"></p>
+    </section>
+
     <section class="work dark" id="work">
       <div class="wrap">
         <header class="head rv"><h2>Selected work</h2></header>
         <div class="grid" id="grid"></div>
-      </div>
-    </section>
-
-    <section class="craft" id="craft">
-      <div class="wipe-track" id="wipe-track">
-        <div class="wipe-stick wrap">
-          <header class="head"><h2>From model to final frame</h2><p>Scroll, or drag the line.</p></header>
-          <div class="wipe" id="wipe">
-            <img class="w-final" id="w-final" alt="">
-            <img class="w-model" id="w-model" alt="">
-            <div class="w-line" id="w-line" aria-hidden="true"><span></span></div>
-            <span class="w-tag l">Model</span><span class="w-tag r">Final</span>
-            <input id="w-range" type="range" min="0" max="100" value="50" aria-label="Compare model and final frame">
-          </div>
-          <div class="wipe-info">
-            <div><h3 id="w-title"></h3><p id="w-text"></p></div>
-            <ol class="wipe-dots" id="wipe-dots"></ol>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -85,11 +72,13 @@
     </section>
 
     <section class="section wrap" id="more">
-      <header class="head rv"><h2>More work</h2><a class="link" id="as-link" target="_blank" rel="noopener">ArtStation ↗</a></header>
-      <div class="tiles" id="rail"></div>
-      <header class="head sub rv"><h3>Beyond film and games</h3></header>
+      <header class="head rv"><h2>Beyond film and games</h2></header>
       <div class="tiles wide" id="beyond"></div>
-      <p class="all"><button type="button" class="btn" id="show-all" aria-expanded="false">Show all projects</button></p>
+      <details class="drawer" id="drawer">
+        <summary><h2>More work</h2></summary>
+        <div class="tiles" id="rail"></div>
+        <p class="drawer-link"><a class="link" id="as-link" target="_blank" rel="noopener">ArtStation ↗</a></p>
+      </details>
     </section>
 
     <section class="section wrap about" id="about">
@@ -98,9 +87,6 @@
         <figcaption id="photo-cap"></figcaption>
       </figure>
       <div><h2 class="rv">About</h2><div id="bio"></div>
-        <h3 class="rv what">What I do</h3>
-        <ol class="skills" id="skill-list"></ol>
-        <p class="tools rv" id="tools"></p>
       </div>
     </section>
 

@@ -38,39 +38,6 @@
     </article>`;
   }).join('');
 
-  /* ── model → final ── */
-  const pairs = [
-    { a: 'wipe/five-model', b: 'wipe/five-final', pos: '38% 50%', t: 'Five Days at Memorial', x: 'Apple TV+ · Main hospital building and surrounding houses for the full-CG aerial shots. Modeling and UVs.' },
-    { a: 'wipe/carry-model', b: 'wipe/carry-final', pos: '78% 50%', t: 'Carry-On', x: 'Netflix · Airport baggage train, carts and part of the airport environment. Modeling and texturing.' },
-    { a: 'gran-turismo/08', b: 'gran-turismo/07', pos: '62% 50%', t: 'Gran Turismo', x: 'Sony Pictures · Podium and background buildings: modeling, UVs, texture and lookdev.' }
-  ];
-  const frameSrc = f => f.startsWith('wipe/') ? f + '.webp' : src(`assets/img/${f}.webp`);
-  const wipe = $('wipe'), range = $('w-range');
-  let pair = -1, dragging = false;
-  const setX = v => { wipe.style.setProperty('--x', v + '%'); range.value = v; };
-  const setPair = i => {
-    if (i === pair) return; pair = i; const q = pairs[i];
-    for (const [id, f] of [['w-model', q.a], ['w-final', q.b]]) {
-      const el = $(id); el.src = frameSrc(f); el.style.objectPosition = q.pos;
-    }
-    $('w-model').alt = q.t + ' — 3D model'; $('w-final').alt = q.t + ' — final frame';
-    $('w-title').textContent = q.t; $('w-text').textContent = q.x;
-    $('wipe-dots').querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', k === i));
-  };
-  $('wipe-dots').innerHTML = pairs.map((q, i) => `<li><button type="button" data-pair="${i}" aria-label="Show ${esc(q.t)}"></button></li>`).join('');
-  setPair(0);
-  range.addEventListener('input', () => { dragging = true; setX(range.value); });
-  $('wipe-dots').addEventListener('click', e => {
-    const b = e.target.closest('[data-pair]'); if (!b) return;
-    dragging = false; const i = +b.dataset.pair, tr = $('wipe-track');
-    if (getComputedStyle(tr.firstElementChild).position === 'sticky') {
-      const top = tr.getBoundingClientRect().top + scrollY - 60, len = tr.offsetHeight - tr.firstElementChild.offsetHeight;
-      scrollTo({ top: top + len * (i + .5) / pairs.length, behavior: still ? 'auto' : 'smooth' });
-    } else { setPair(i); setX(50); }
-  });
-  /* preload the other pairs when the section gets close */
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { pairs.forEach(q => [q.a, q.b].forEach(f => { new Image().src = frameSrc(f); })); o.disconnect(); } }, { rootMargin: '600px' }).observe($('craft'));
-
   /* ── credits ── */
   const credits = [
     L && { title: L.title, network: 'AAA game', studio: 'Forge Studios', year: 2026, role: 'Four hero vehicles, secondary vehicles and props' },
@@ -88,17 +55,8 @@
   $('tools').textContent = C.software.join(' · ');
   const tile = p => `<button type="button" class="tile" data-open="${esc(p.id)}"><span class="ph"><img src="${src(small(p.cover))}" alt="" loading="lazy" style="object-position:${esc(p.coverPos)}"></span><b>${esc(p.title)}</b><small>${esc([p.category, p.year].filter(Boolean).join(' · '))}</small></button>`;
   const shown = new Set([...work.map(w => w.id), 'gran-turismo']);
-  /* the strongest pieces up front, the rest one click away */
-  const best = ['portrait', 'mountain', 'mordred', 'minotaur', 'oakley-san-babila', 'acorns', 'villa-gelendzhik'];
-  const list = items => [...items].sort((x, y) => best.includes(y.id) - best.includes(x.id))
-    .map(p => best.includes(p.id) ? tile(p) : tile(p).replace('class="tile"', 'class="tile extra" hidden')).join('');
-  $('rail').innerHTML = list(ALL.filter(p => !shown.has(p.id) && !p.section));
-  $('beyond').innerHTML = list(ALL.filter(p => p.section === 'beyond'));
-  $('show-all').addEventListener('click', e => {
-    const open = e.target.getAttribute('aria-expanded') !== 'true';
-    document.querySelectorAll('.tile.extra').forEach(t => t.hidden = !open);
-    e.target.setAttribute('aria-expanded', open); e.target.textContent = open ? 'Show fewer' : 'Show all projects';
-  });
+  $('rail').innerHTML = ALL.filter(p => !shown.has(p.id) && !p.section).map(tile).join('');
+  $('beyond').innerHTML = ALL.filter(p => p.section === 'beyond').map(tile).join('');
   $('bio').innerHTML = C.bio.map(p => `<p class="rv">${p}</p>`).join('');
   $('photo-cap').textContent = C.photoCaption || '';
   $('avail').textContent = `${C.availability} · ${C.location}`;
@@ -171,9 +129,7 @@
     }), { threshold: .25 });
     document.querySelectorAll('video[data-auto]').forEach(v => vo.observe(v));
   }
-  /* ── the model sweeps over the final frame as you scroll ── */
-  const track = $('wipe-track'), stick = track.firstElementChild;
-  const clamp = v => Math.max(0, Math.min(1, v));
+  /* ── the wide frames drift a little as you scroll ── */
   let ticking = false;
   const frames = [...document.querySelectorAll('.item.full:not(.video16) .ph')];
   const step = () => {
@@ -184,13 +140,6 @@
       const k = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight / 2 + r.height / 2);
       f.style.setProperty('--shift', (k * -3.5).toFixed(2) + '%');
     }
-    const tr = track.getBoundingClientRect();
-    if (still || getComputedStyle(stick).position !== 'sticky' || tr.top > 200 || tr.bottom < 0) return;
-    const k = clamp((60 - tr.top) / (tr.height - stick.offsetHeight)) * pairs.length;
-    const i = Math.min(pairs.length - 1, Math.floor(k)), t = clamp((k - i - .12) / .76);
-    if (i !== pair) dragging = false;
-    setPair(i);
-    if (!dragging) setX(Math.round(8 + t * 84));
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(step); } }, { passive: true });
   addEventListener('resize', step);
