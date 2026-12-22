@@ -12,7 +12,7 @@
   /* ── selected work ── */
   const work = [
     L && { yt: L.youtube, full: 1, title: L.title, kicker: L.meta, role: L.text },
-    { id: 'gran-turismo', full: 1, kicker: 'Film · Sony Pictures · UPP', img: 'assets/img/gran-turismo/07.webp', pos: '55% 50%',
+    { id: 'gran-turismo', full: 1, kicker: 'Film · Sony Pictures · UPP', img: 'assets/img/film/gran-turismo.webp', pos: '55% 50%',
       role: 'Hero GT-R refinement (tyres, brakes, back bumper), helicopter, blue car, podium and background buildings.' },
     { id: 'elf', kicker: 'Organic · Unreal Engine 5', img: 'assets/img/elf/03.webp', pos: '50% 40%',
       role: 'Character from a 2D concept. Sculpted in ZBrush; lookdev and final frames in Unreal Engine 5 with Path Tracing.' },
